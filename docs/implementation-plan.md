@@ -1,10 +1,12 @@
 # Implementation plan
 
+*Renamed 4 December 2026 (KAN-285; register 33 D137): the product is **Santan**, not Pima. The old name is kept only where it is struck or quoted.*
+
 How to build the site described in [requirements.md](requirements.md), [content.md](content.md), and [information-architecture.md](information-architecture.md). **Do not write application code until this plan is accepted and the next implementation pass is requested.**
 
 ## 1. Outcome
 
-A static public site on `santan.ai` with five pages, a demo/quote form, and a CUI statement that cannot be missed. Independently deployed. Marketing tools stay in this repository so they never land in the product. **Sign in is omitted** until the product has a live URL (Q1).
+A static public site on `santan.ai` with five pages, a demo/quote form, and a CUI statement that cannot be missed. Independently deployed. Marketing tools stay in this repository so they never land in the product. ~~**Sign in is omitted** until the product has a live URL (Q1).~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* Sign in, the header's Demo button and the pricing card's form follow `PUBLIC_SANTAN_APP_ORIGIN`.
 
 ## 2. Stack
 
@@ -31,7 +33,7 @@ Chosen for a small, copy-heavy, mostly static site that must stay out of the pro
 
 ### Explicitly not in v1
 
-- Payment provider, cart, Stripe, etc.
+- Payment provider, cart, Stripe, etc. **on this site** (payment is Chargebee's, inside Santan; D191, D192)
 - HubSpot / Salesforce / Intercom / chatbot
 - CMS (Contentful, Sanity). Copy is in-repo
 - Auth on this site (Identity Platform belongs to the product)
@@ -49,12 +51,16 @@ Visitor
   ├─ POST /api/contact          this repo (function)
   │     validate, CUI checkbox, email Q2 inbox
   │
-  ├─ Sign in                    omitted (Q1: Beta, no live URL)
+  ├─ Sign in                    {origin}/ when PUBLIC_SANTAN_APP_ORIGIN is set (was: omitted, Q1)
+  ├─ /pricing card             GET {origin}/api/public/offer, {origin}/billing-offer.js;
+  │                            form GET {origin}/signup.html?seats=&viewers=&term=
   │
   └─ Terms / Privacy            product public URLs (Q8, Q9) when they exist
 ```
 
 The marketing origin never sets a session, never takes a card, and never creates a user.
+
+**Content security policy** *(4 December 2026, KAN-285)*, wherever the site is hosted: `script-src 'self' {origin}` (the card loads `{origin}/billing-offer.js`), `connect-src {origin}` (the offer, fetched with `credentials: 'omit'`) and `form-action {origin}` (the card's GET to sign-up). `{origin}` is the value of `PUBLIC_SANTAN_APP_ORIGIN`. The product must answer the offer with CORS headers that allow this site's origin.
 
 ## 4. Proposed repository layout
 
@@ -89,11 +95,11 @@ Create only when implementation starts.
 │   ├── pages/
 │   │   ├── index.astro
 │   │   ├── product.astro
-│   │   ├── buying.astro
+│   │   ├── pricing.astro          the subscription card + how buying works (was buying.astro)
 │   │   ├── security.astro
 │   │   ├── contact.astro
 │   │   ├── contact/thanks.astro
-│   │   ├── pricing.astro          redirect
+│   │   ├── (buying)               redirect → /pricing, in astro.config.ts
 │   │   ├── demo.astro             redirect
 │   │   ├── quote.astro            redirect
 │   │   └── 404.astro
@@ -109,7 +115,8 @@ Environment (public where needed, secret for the mailer):
 
 | Variable | Public? | Purpose |
 | --- | --- | --- |
-| `PUBLIC_APP_URL` | yes | Sign in. **Keep empty** (Q1). When set later, show Sign in |
+| ~~`PUBLIC_APP_URL`~~ | ~~yes~~ | ~~Sign in. **Keep empty** (Q1). When set later, show Sign in~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* |
+| `PUBLIC_SANTAN_APP_ORIGIN` | yes | The Santan application's origin. Unset: no Sign in, no sign-up. Set: Sign in, the header's Demo button, the pricing card's form and amounts. Invalid: the build fails (`src/lib/parse-app-origin.ts`) |
 | `PUBLIC_TERMS_URL` | yes | Footer. Empty ⇒ omit |
 | `PUBLIC_PRIVACY_URL` | yes | Footer. Empty ⇒ omit |
 | `PUBLIC_CONTACT_EMAIL` | yes | Printed fallback. Empty ⇒ omit |
@@ -121,7 +128,7 @@ Environment (public where needed, secret for the mailer):
 Source: [`brand/README.md`](../brand/README.md). Replaceable when a finished kit exists.
 
 - Surfaces: White Smoke `#F5F5F5` page ground; Dark Blue `#0E2841` text, header/footer, dark bands; white type on Dark Blue
-- Header/footer lockup: navy on light, white on Dark Blue. Product name **Pima** is typeset; there is no Pima logo
+- Header/footer lockup: navy on light, white on Dark Blue. Product name **Santan** is typeset; there is no Santan logo
 - CUI notice visually **primary** on `/security` and clearly visible on every other page — not a muted legal footer
 - No gradients-as-identity. No fake product screenshot presented as the product. A labeled placeholder is allowed until santan.ai supplies a still; the replacement rules are in [content.md](content.md) under “Light Scheduler still” (`public/light-scheduler-placeholder.svg`)
 - No testimonial cards, logo clouds, or “trusted by”
@@ -193,12 +200,12 @@ Do not skip the copy freeze into a pretty empty layout.
 ### Phase 4 — Brand, domain, egress
 
 - Use `brand/` **SVG** marks and tokens (Q11). Favicon from the icon SVG (PNG if a raster favicon is required); OG from the navy lockup PNG until Q12
-- Keep `PUBLIC_APP_URL` empty; no Sign in (Q1)
+- ~~Keep `PUBLIC_APP_URL` empty; no Sign in (Q1)~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* Set `PUBLIC_SANTAN_APP_ORIGIN` for the environment's application
 - Terms / Privacy footer (Q8, Q9) when real
 - Hosting project, DNS, TLS, `www` redirect (Q4)
 - Dated Identity Platform sentence only if Q7 is yes
 
-**Exit:** `https://santan.ai` serves this site. Sign in is still hidden.
+**Exit:** `https://santan.ai` serves this site. ~~Sign in is still hidden.~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)*
 
 ### Phase 5 — Launch hardening
 
@@ -216,7 +223,7 @@ Do not skip the copy freeze into a pretty empty layout.
 1. Read `docs/` before any component. Do not scrape prices or tiers from the product repo
 2. Do not write Terms, Privacy, or an MSA
 3. Do not add pages outside the IA
-4. Do not add “Start free”, prices, or checkout “just as a placeholder”
+4. Do not add “Start free”, ~~prices,~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* a price written into the source, or checkout “just as a placeholder”
 5. Do not claim FedRAMP, SOC 2, VPAT, or a support SLA
 6. Do not use Beta testers or invented logos
 7. Keep third-party scripts on this origin only; never propose them for the product
@@ -230,18 +237,18 @@ Manual is enough for v1. Automate the build and a few link/a11y checks.
 
 **Every page**
 
-- [ ] Header: Product, Buying, Security, Contact
+- [ ] Header: Product, ~~Buying~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* Pricing, Security, Contact; Sign in and “Start your 30-day Demo” only when the origin is set
 - [ ] No short CUI banner in header or footer
-- [ ] No Sign in control anywhere (`PUBLIC_APP_URL` empty per Q1)
+- [ ] ~~No Sign in control anywhere (`PUBLIC_APP_URL` empty per Q1)~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* No Sign in control when `PUBLIC_SANTAN_APP_ORIGIN` is unset
 - [ ] Footer has no Terms/Privacy if URLs empty
-- [ ] No price, tier name, “start free”, testimonial, logo cloud
+- [ ] No ~~price,~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* price in the HTML, tier name, “start free”, “free trial”, testimonial, logo cloud
 
 **Home**
 
-- [ ] Pima named correctly; santan.ai named
+- [ ] Santan named correctly; santan.ai named
 - [ ] Light Scheduler is the first thing for sale
 - [ ] Later modules are later
-- [ ] Primary CTA is demo or quote, not signup
+- [ ] Primary CTA is ~~demo or quote, not signup~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* a walkthrough or quote; sign-up is reached through `/pricing`
 
 **Product**
 
@@ -250,20 +257,21 @@ Manual is enough for v1. Automate the build and a few link/a11y checks.
 - [ ] Full CUI notice present
 - [ ] Later-module table/list is explicitly not the first release
 
-**Buying**
+**~~Buying~~ Pricing** *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)*
 
 - [ ] Named-seat model explained
-- [ ] No numbers
+- [ ] ~~No numbers~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* Amounts only from the product; none without it (“Prices are shown after sign-up.”)
 - [ ] No checkout
 - [ ] Quote CTA
-- [ ] Trial described as no self-serve trial; ask for a demo. Not offered. Do not print that a trial is undecided.
+- [ ] ~~Trial described as no self-serve trial; ask for a demo. Not offered. Do not print that a trial is undecided.~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* The Demo's length from Chargebee; 30-day without it; no date
+- [ ] The card works without JavaScript (GET to `{origin}/signup.html`)
 
 **Security**
 
 - [ ] Full CUI + not authorized + not equivalent
 - [ ] Isolation, credentials, audit, AI-off facts present
 - [ ] No SOC 2 / pen test / VPAT
-- [ ] Identity Platform sentence absent or dated and explicitly not Pima’s ATO
+- [ ] Identity Platform sentence absent or dated and explicitly not Santan’s ATO
 
 **Contact / thanks**
 
@@ -275,7 +283,7 @@ Manual is enough for v1. Automate the build and a few link/a11y checks.
 
 **Routes**
 
-- [ ] `/pricing` → `/buying`
+- [ ] ~~`/pricing` → `/buying`~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* `/buying` → `/pricing`; `/demo` → `/contact?intent=walkthrough`
 - [ ] Guessed `/signup`, `/trial`, `/blog` are 404
 - [ ] This host is not the product UI
 
@@ -289,23 +297,23 @@ Manual is enough for v1. Automate the build and a few link/a11y checks.
 
 A stranger on `santan.ai` can:
 
-- [ ] Learn what Pima is
+- [ ] Learn what Santan is
 - [ ] See that the first thing for sale is Light Scheduler
-- [ ] See that price and a trial are by request
+- [ ] ~~See that price and a trial are by request~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* Choose seats, see Chargebee's prices and the Demo on `/pricing`, and go on to sign-up
 - [ ] See that this service is not for CUI and is not FedRAMP authorized
-- [ ] Ask santan.ai for a demo or a quote
+- [ ] Ask santan.ai for a ~~demo~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* walkthrough or a quote
 
 And cannot:
 
-- [ ] Create an account on this site
-- [ ] Pay
+- [ ] Create an account on this site (sign-up is Santan's)
+- [ ] Pay on this site
 - [ ] Read a contract counsel has not written
 
 Ops:
 
 - [ ] Site is this repo, not product Cloud Run
 - [ ] HTTPS on `santan.ai`
-- [ ] Sign in hidden (Q1: no live application URL)
+- [ ] ~~Sign in hidden (Q1: no live application URL)~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* `PUBLIC_SANTAN_APP_ORIGIN` set for the environment; CSP allows it
 - [ ] Form inbox monitored
 - [ ] Analytics absent or marketing-only
 
@@ -341,11 +349,11 @@ Do not open with a theme pack or a blog.
 
 Only if santan.ai asks:
 
-- Price list on `/buying` when F1 exists
-- Trial language when E6 exists
+- ~~Price list on `/buying` when F1 exists~~ *(4 December 2026, KAN-285: done, Chargebee's prices on `/pricing`)*
+- ~~Trial language when E6 exists~~ *(4 December 2026, KAN-285: done, the Demo)*
 - Lifecycle copy when counsel agrees (Q10)
 - Competitive material at Gate 3 (C7)
 - SOC 2 / VPAT / questionnaire pack when S3 exists
 - CRM, analytics, chatbot
 - Blog, careers, customer logos (only if they become real and public)
-- Linking a FedRAMP *service* if shape 5 is ever authorized — never retrofit “ready” onto commercial Pima
+- Linking a FedRAMP *service* if shape 5 is ever authorized — never retrofit “ready” onto commercial Santan
