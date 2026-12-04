@@ -57,9 +57,9 @@ export const paymentIntent =
   "Card for small accounts; invoice and purchase order, net-30, for larger ones. santan.ai does not hold card numbers. There is no checkout on this site." as const;
 
 export const trialNote =
-  "There is no self-serve trial. Ask for a demo." as const;
+  "There is no self-serve trial. Ask for a walkthrough." as const;
 
-/** Closing line under the homepage demo button. No response time. */
+/** Closing line under the homepage walkthrough button. No response time. */
 export const homeClose =
   "santan.ai will reply. This site does not create an account." as const;
 
@@ -94,8 +94,9 @@ export const signInGoogleCaveat =
 export const securityNotYet =
   "No SOC 2 report, no penetration-test letter, no VPAT, no standard security questionnaire pack. Buyers who need a questionnaire can use the contact page." as const;
 
+/** “Demo” means only the 30-day Demo a subscription starts with (D191 row 25). */
 export const contactIntro =
-  "Tell santan.ai whether you want a demo, a quote, or both." as const;
+  "Tell santan.ai whether you want a walkthrough, a quote, or both." as const;
 
 /** Q2 is unanswered. Do not POST the form until an inbox exists. */
 export const contactFormOpen = false as const;
@@ -103,7 +104,7 @@ export const contactFormOpen = false as const;
 export const contactFormClosed = "The request form is not open yet." as const;
 
 export const thanksBody =
-  "Thank you. santan.ai has the request. If you asked for a demo or a quote, santan.ai will reply. This site cannot create an account or take payment." as const;
+  "Thank you. santan.ai has the request. If you asked for a walkthrough or a quote, santan.ai will reply. This site cannot create an account or take payment." as const;
 
 export const thanksNext =
   "The product page describes Light Scheduler. The security page states the boundary and how data is kept apart." as const;
@@ -115,9 +116,13 @@ export const notOnFirstReleaseLabel = "Not on the first release." as const;
 
 export const copyrightLine = "© santan.ai" as const;
 
-export const ctaDemo = {
-  label: "Request a demo",
-  href: "/contact?intent=demo",
+/**
+ * Was “Request a demo” (Drew, 3–4 December 2026: “Request a walkthrough”;
+ * D191 row 25), so “Demo” only ever means the 30-day Demo.
+ */
+export const ctaWalkthrough = {
+  label: "Request a walkthrough",
+  href: "/contact?intent=walkthrough",
 } as const;
 
 export const ctaQuote = {
@@ -137,7 +142,7 @@ export const seo = {
   home: {
     title: "Santan by santan.ai — the unclassified schedule",
     description:
-      "Santan is for unclassified planning, internal projects, commercial work, and proposals before award. First release: Light Scheduler. Price and demo by request. Not for CUI. Not FedRAMP authorized.",
+      "Santan is for unclassified planning, internal projects, commercial work, and proposals before award. First release: Light Scheduler. Walkthrough by request. Not for CUI. Not FedRAMP authorized.",
   },
   product: {
     title: "Light Scheduler — Santan",
@@ -155,9 +160,9 @@ export const seo = {
       "Commercial Santan is not FedRAMP authorized and not for CUI. How data is kept apart, sign-in, and the Assistant.",
   },
   contact: {
-    title: "Request a demo or quote — Santan",
+    title: "Request a walkthrough or quote — Santan",
     description:
-      "Ask santan.ai for a demo or a quote. No public signup. This service is not for CUI.",
+      "Ask santan.ai for a walkthrough or a quote. This service is not for CUI.",
   },
   thanks: {
     title: "Request received — Santan",

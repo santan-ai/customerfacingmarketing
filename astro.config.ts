@@ -20,7 +20,7 @@ export default defineConfig({
     },
     "/demo": {
       status: 301,
-      destination: "/contact?intent=demo",
+      destination: "/contact?intent=walkthrough",
     },
     "/quote": {
       status: 301,
