@@ -11,9 +11,11 @@ santan.ai
 ├── /                  Home
 ├── /product           Product — Light Scheduler now; later modules named as later
 ├── /pricing           Pricing — subscription card, invoice route, how buying works (KAN-285)
-├── /buying            Redirect 301 → /pricing (was the page; merged 4 December 2026, D191 row 25)
+│                      (was: Redirect 301 → /buying)
+├── /buying            Redirect 301 → /pricing (merged 4 December 2026, D191 row 25)
+│                      (was: How buying works — Gate 1 “pricing” page, no prices)
 ├── /security          Security + mandatory CUI statement
-├── /contact           Walkthrough / quote request
+├── /contact           Walkthrough / quote request (was: Demo / quote request)
 │   └── /thanks        Confirmation (CUI restated; noindex)
 └── 404                Not found → home + contact
 ```
@@ -72,6 +74,7 @@ Do not put a short CUI banner in the header or footer. Do not print “This serv
 ```text
 any page  →  /contact?intent=demo|quote|both  →  POST  →  /contact/thanks
 existing customer  →  Sign in → {origin}/ (when PUBLIC_SANTAN_APP_ORIGIN is set)
+                       (was: not offered on this site until Q1 has a live URL)
 header button  →  /pricing  →  card (seats, viewers, term)  →  GET {origin}/signup.html  →  account made  →  Seats tab  →  Subscribe (Chargebee)
 ```
 
@@ -85,7 +88,7 @@ Query `intent` prefills the form radio. Direct `/contact` defaults to **Both** o
 | --- | --- | --- |
 | ~~`/pricing`~~ | ~~`/buying`~~ | ~~Buyers look for “pricing”; the page has no prices~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* |
 | `/buying` | `/pricing` | The page merged into `/pricing` (Drew: “Merge into /pricing”) |
-| `/demo` | `/contact?intent=~~demo~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* walkthrough` | Common guess |
+| `/demo` | ~~`/contact?intent=demo`~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* `/contact?intent=walkthrough` | Common guess |
 | `/quote` | `/contact?intent=quote` | Common guess |
 | `/signin`, `/login`, `/app` | 404 | ~~Q1: no live URL.~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* Sign in is a header link when the origin is set. Do not guess a host |
 | `/www` host | apex `santan.ai` | Q4 default |
@@ -119,11 +122,11 @@ Gate 1 “done when” mapped to IA:
 | --- | --- |
 | What Santan is | Home hero (unclassified schedule) |
 | First thing for sale is Light Scheduler | Home lede + Product `h1` |
-| ~~Price and trial by request | Home + Buying + Contact (no other path)~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* Seats, prices and the Demo | Home + Pricing |
+| ~~Price and trial by request~~ Seats, prices and the Demo | ~~Home + Buying + Contact (no other path)~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* Home + Pricing |
 | Not for CUI; not FedRAMP authorized | Full canonical text on product, security, thanks; Security nav from every page |
 | Ask for ~~demo~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* walkthrough or quote | Header Contact + page CTAs + `/contact` |
-| Cannot create an account ~~| No signup route; Sign in omitted |~~ *(4 December 2026, KAN-285: register 33 D191 row 19, Drew, 26 November 2026: “Self-serve from day one”)* on this site | No signup route here; sign-up is Santan's `{origin}/signup.html` |
-| Cannot pay ~~| No checkout route |~~ *(4 December 2026, KAN-285: register 33 D191 row 20, Drew, 27 November 2026: “Separating account creation and subscription is the correct answer”)* on this site | No checkout route; payment is Chargebee's, inside Santan |
+| ~~Cannot create an account~~ Cannot create an account on this site | ~~No signup route; Sign in omitted~~ *(4 December 2026, KAN-285: register 33 D191 row 19, Drew, 26 November 2026: “Self-serve from day one”)* No signup route here; sign-up is Santan's `{origin}/signup.html` |
+| ~~Cannot pay~~ Cannot pay on this site | ~~No checkout route~~ *(4 December 2026, KAN-285: register 33 D191 row 20, Drew, 27 November 2026: “Separating account creation and subscription is the correct answer”)* No checkout route; payment is Chargebee's, inside Santan |
 | Cannot read an unwritten contract | No Terms/Privacy pages in this repo |
 
 ## Content types we will not add

@@ -17,7 +17,7 @@ Voice, allowed claims, forbidden language, positioning drafts, and page copy for
 
 | Use | Do not use |
 | --- | --- |
-| ~~Pima | PIMA, Pima™, Pima®~~ *(4 December 2026, KAN-285)* Santan | SANTAN, Santan™, Santan®, Santan |
+| ~~Pima~~ Santan | ~~PIMA, Pima™, Pima®~~ *(4 December 2026, KAN-285: register 33 D137)* SANTAN, Santan™, Santan®, and the old name Pima |
 | santan.ai | ~~Santan, Santana, Santan AI as the product name~~ *(4 December 2026, KAN-285)* Santana, Santan AI; santan.ai is the company, Santan the product |
 | Light Scheduler | “our scheduling suite” as if Master Scheduler were shipping |
 | named seats | “users”, “licenses” as the unit of sale (seat is the unit) |
@@ -165,7 +165,7 @@ Do not use: Get started, Start free, Try Santan, Create account, Buy~~, See pric
 | Label | Target |
 | --- | --- |
 | Product | `/product` |
-| ~~Buying | `/buying`~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* Pricing | `/pricing` |
+| ~~Buying~~ Pricing | ~~`/buying`~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* `/pricing` |
 | Security | `/security` |
 | Contact | `/contact` |
 | Sign in | ~~**Omit** until Q1 has a live URL~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* `{origin}/`, when the origin is set |
@@ -373,7 +373,7 @@ Titles ≤ ~60 characters where possible. Every public page includes CUI in the 
 | ~~Buying~~ | ~~How buying works — Pima~~ | ~~Named seats in Project Modules. No public price list. santan.ai quotes. No self-serve checkout.~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* |
 | Pricing | Pricing — Santan | Choose named seats in Light Scheduler, sign up, and subscribe inside Santan, or ask santan.ai for a quote. Not for CUI. |
 | Security | Security — Santan | Commercial Santan is not FedRAMP authorized and not for CUI. How data is kept apart, sign-in, and the Assistant. |
-| Contact | ~~Request a demo or quote — Pima | Ask santan.ai for a demo or a quote. No public signup. This service is not for CUI.~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* Request a walkthrough or quote — Santan | Ask santan.ai for a walkthrough or a quote. This service is not for CUI. |
+| Contact | ~~Request a demo or quote — Pima~~ Request a walkthrough or quote — Santan | ~~Ask santan.ai for a demo or a quote. No public signup. This service is not for CUI.~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* Ask santan.ai for a walkthrough or a quote. This service is not for CUI. |
 | Thanks | Request received — Santan | `noindex` recommended |
 
 ## Tone examples
