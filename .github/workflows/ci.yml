@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -54,11 +57,17 @@ jobs:
           ! grep -rqiE 'free trial|\$[0-9]' --include='*.html' dist || exit 1
           ! grep -rqi 'Request a demo' --include='*.html' dist || exit 1
 
+      # Each must fail, and fail on the origin rule (not on something else).
       - name: A build with an invalid origin fails
         run: |
-          for bad in http://app.example.invalid https://app.example.invalid/path; do
-            if PUBLIC_SANTAN_APP_ORIGIN="$bad" npm run build; then
+          for bad in http://app.example.invalid https://app.example.invalid/path http://localhost:8080 https://127.0.0.1; do
+            if PUBLIC_SANTAN_APP_ORIGIN="$bad" npm run build > build.log 2>&1; then
               echo "The build accepted an invalid PUBLIC_SANTAN_APP_ORIGIN: $bad" >&2
+              exit 1
+            fi
+            if ! grep -q 'PUBLIC_SANTAN_APP_ORIGIN must' build.log; then
+              cat build.log >&2
+              echo "The build with $bad failed, but not on the origin rule" >&2
               exit 1
             fi
           done

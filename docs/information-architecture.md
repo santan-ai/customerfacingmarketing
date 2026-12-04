@@ -12,7 +12,8 @@ santan.ai
 ├── /product           Product — Light Scheduler now; later modules named as later
 ├── /pricing           Pricing — subscription card, invoice route, how buying works (KAN-285)
 │                      (was: Redirect 301 → /buying)
-├── /buying            Redirect 301 → /pricing (merged 4 December 2026, D191 row 25)
+├── /buying            Redirect → /pricing (merged 4 December 2026, D191 row 25;
+│                      meta-refresh in the static build, 301 at the host, KAN-183)
 │                      (was: How buying works — Gate 1 “pricing” page, no prices)
 ├── /security          Security + mandatory CUI statement
 ├── /contact           Walkthrough / quote request (was: Demo / quote request)

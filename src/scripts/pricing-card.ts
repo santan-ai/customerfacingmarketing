@@ -144,6 +144,16 @@ function render(card: HTMLElement, form: HTMLFormElement, m: CardModel): void {
     submit.textContent = m.button;
     submit.disabled = m.signupClosed;
   }
+
+  // The rest of /pricing says the same about the Demo as the card: the
+  // header's button and "The Demo" (hidden when the offer says there is none).
+  for (const a of Array.from(document.querySelectorAll<HTMLElement>("[data-header-demo]"))) {
+    a.textContent = m.button;
+  }
+  const note = document.querySelector<HTMLElement>("[data-demo-note]");
+  const section = document.querySelector<HTMLElement>("[data-demo-section]");
+  if (note) note.textContent = m.demo ?? "";
+  if (section) section.hidden = m.demo === null;
 }
 
 function chosenFrom(form: HTMLFormElement): { seats: string; viewers: string; term: string } {
@@ -173,6 +183,19 @@ function setChoice(
   }
 }
 
+/**
+ * Whether the inputs already hold something other than the page's defaults:
+ * a choice the browser restored on Back or reload, which the offer's defaults
+ * must not overwrite.
+ */
+function restored(form: HTMLFormElement): boolean {
+  for (const el of Array.from(form.elements)) {
+    if (!(el instanceof HTMLInputElement)) continue;
+    if (el.type === "radio" ? el.checked !== el.defaultChecked : el.value !== el.defaultValue) return true;
+  }
+  return false;
+}
+
 export function start(): void {
   const card = document.querySelector<HTMLElement>(".subscription-card[data-origin]");
   const form = card ? q<HTMLFormElement>(card, "form[data-card-form]") : null;
@@ -181,7 +204,7 @@ export function start(): void {
 
   let offer: Offer | null = null;
   let api: SantanOfferApi | null = null;
-  let touched = false;
+  let touched = restored(form);
   let statusTimer: number | undefined;
   const status = q<HTMLElement>(card, "[data-card-status]");
 
@@ -202,6 +225,27 @@ export function start(): void {
   };
   form.addEventListener("input", onEdit);
   form.addEventListener("change", onEdit);
+
+  // Sign-up reads only what the product's choice() accepts (1 to 4 digits, in
+  // range). The browser lets "1e3" through and sends "01000" as typed, so a
+  // count the card marks invalid stops the form, and a valid one goes as the
+  // number the card priced.
+  form.addEventListener("submit", (event) => {
+    const m = cardModel({ offer, api, originSet: true, chosen: chosenFrom(form) });
+    if (m.error) {
+      event.preventDefault();
+      render(card, form, m);
+      if (status) status.textContent = m.error;
+      const bad = form.elements.namedItem(m.invalid.seats ? "seats" : "viewers");
+      if (bad instanceof HTMLInputElement) bad.focus();
+      return;
+    }
+    setChoice(form, { seats: m.seats, viewers: m.viewers });
+  });
+
+  // The static rows follow the inputs at once (a restored choice included),
+  // before the offer arrives.
+  update(false);
 
   void Promise.allSettled([fetchOffer(origin), loadScript(`${origin}/billing-offer.js`)]).then(
     ([offerResult]) => {

@@ -123,15 +123,16 @@ const intent =
   )
 }
 
-<script is:inline>
-  (function () {
-    var raw = new URLSearchParams(window.location.search).get("intent");
-    var intent = raw ? raw.trim().toLowerCase() : "";
-    if (intent === "demo") intent = "walkthrough";
-    if (intent !== "walkthrough" && intent !== "quote" && intent !== "both") return;
-    var input = document.getElementById("intent-" + intent);
-    if (input) input.checked = true;
-  })();
+<script>
+  // Bundled, not inline (KAN-285), so the content security policy needs no
+  // hash or 'unsafe-inline' for it.
+  const raw = new URLSearchParams(window.location.search).get("intent");
+  let intent = raw ? raw.trim().toLowerCase() : "";
+  if (intent === "demo") intent = "walkthrough";
+  if (intent === "walkthrough" || intent === "quote" || intent === "both") {
+    const input = document.getElementById(`intent-${intent}`);
+    if (input instanceof HTMLInputElement) input.checked = true;
+  }
 </script>
 
 <style>

@@ -1,13 +1,23 @@
-// KAN-285: the pricing card's model, against a stub of the product's
-// billing-offer.js that uses admin.js's formulas. Run with `npm test`.
+// KAN-285: the pricing card's model, against the product's own
+// billing-offer.js. Run with `npm test`.
+//
+// test/fixtures/billing-offer.cjs is a byte-identical copy of
+// api/public/billing-offer.js in santan-ai/pima at BILLING_OFFER_COMMIT (PR
+// #39), so these tests prove the card against the real contract, not a
+// stand-in. When the product's file changes, copy it again with
+//   git -C ../pima -c core.autocrlf=false show <commit>:api/public/billing-offer.js > test/fixtures/billing-offer.cjs
+// and update both constants below.
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { test } from "node:test";
 
 import {
   cardModel,
   clampCount,
   isValidCount,
+  localTrialWords,
   money,
   parseOffer,
   resolveArithmetic,
@@ -15,10 +25,19 @@ import {
 } from "../src/scripts/pricing-model.ts";
 import { parseAppOrigin } from "../src/lib/parse-app-origin.ts";
 
-await import("./fixtures/billing-offer.js");
+const BILLING_OFFER_COMMIT = "d6c12f2edd7b0d9e5704c44f2c2b812442d19f55";
+const BILLING_OFFER_SHA256 = "e80cfee7f7bfd36db9ad14503f8093f3f9abd74e383d0c613f0bc029367c16ea";
+const billingOfferPath = new URL("./fixtures/billing-offer.cjs", import.meta.url);
+globalThis.SantanOffer = createRequire(import.meta.url)("./fixtures/billing-offer.cjs");
 const api = resolveArithmetic(globalThis);
 const raw = JSON.parse(readFileSync(new URL("./fixtures/offer.json", import.meta.url), "utf8"));
 const offer = parseOffer(raw);
+
+test("the fixture is the product's billing-offer.js, unchanged", () => {
+  const sum = createHash("sha256").update(readFileSync(billingOfferPath)).digest("hex");
+  assert.equal(sum, BILLING_OFFER_SHA256, `re-copy it from santan-ai/pima ${BILLING_OFFER_COMMIT}`);
+  assert.ok(api, "every member the card uses is there");
+});
 
 test("money matches admin.js", () => {
   assert.equal(money(0), "$0.00");
@@ -67,8 +86,18 @@ test("parseAppOrigin", () => {
   assert.equal(parseAppOrigin("  "), null);
   assert.equal(parseAppOrigin("https://app.example.invalid"), "https://app.example.invalid");
   assert.equal(parseAppOrigin("https://app.example.invalid/"), "https://app.example.invalid");
-  assert.equal(parseAppOrigin("http://localhost:8080"), "http://localhost:8080");
+  assert.equal(parseAppOrigin("HTTPS://App.Example.Invalid:443"), "https://app.example.invalid");
+  assert.equal(parseAppOrigin("http://localhost:8080", { allowLocal: true }), "http://localhost:8080");
   for (const bad of [
+    "http://localhost:8080",
+    "https://localhost",
+    "https://127.0.0.1",
+    "https://0x7f.1",
+    "https://[::1]",
+    "https://app",
+    "https://app.example.invalid.",
+    "https://*.example.invalid",
+    'https://a"b.example.invalid',
     "app.example.invalid",
     "http://app.example.invalid",
     "https://app.example.invalid/path",
@@ -114,10 +143,8 @@ test("cardModel with the offer: 1 seat, monthly", () => {
   const m = cardModel({ offer, api, originSet: true, chosen: { seats: "1", viewers: "0", term: "monthly" } });
   assert.deepEqual(
     m.rows.map((r) => [r.kind, r.quantity, r.amount]),
-    [
-      ["plan", "", "$0.00"],
-      ["light-scheduler", "1 seat × $40.00", "$40.00"],
-    ],
+    // The $0.00 plan line is not shown.
+    [["light-scheduler", "1 seat × $40.00", "$40.00"]],
   );
   assert.equal(m.total, "$40.00 a month");
   assert.equal(m.totalNote, "plus any tax");
@@ -137,7 +164,6 @@ test("cardModel with the offer: 3 seats, 2 Viewers, yearly", () => {
   assert.deepEqual(
     m.rows.map((r) => [r.kind, r.quantity, r.amount]),
     [
-      ["plan", "", "$0.00"],
       ["light-scheduler", "3 seats × $384.00", "$1,152.00"],
       ["viewer", "2 seats × $90.00", "$180.00"],
     ],
@@ -176,7 +202,6 @@ test("cardModel without the offer: no amounts, 30-day", () => {
   for (const input of [
     { offer: null, api, originSet: true, chosen: {} },
     { offer: null, api: null, originSet: true, chosen: {} },
-    { offer, api: null, originSet: true, chosen: { seats: "2", viewers: "1" } },
   ]) {
     const m = cardModel(input);
     assert.ok(m.rows.every((r) => r.amount === ""));
@@ -186,8 +211,61 @@ test("cardModel without the offer: no amounts, 30-day", () => {
     assert.equal(m.button, "Start your 30-day Demo");
     assert.equal(m.demo, "Starts with a 30-day Demo when you subscribe: nothing is charged until it ends, and you can cancel before then.");
   }
-  const named = cardModel({ offer, api: null, originSet: true, chosen: { seats: "2", viewers: "1" } });
-  assert.deepEqual(named.rows.map((r) => [r.name, r.quantity]), [["Light Scheduler", "2 seats"], ["Viewer seat", "1 seat"]]);
+});
+
+test("cardModel with the offer but not billing-offer.js: no amounts, Chargebee's Demo", () => {
+  const m = cardModel({ offer, api: null, originSet: true, chosen: { seats: "2", viewers: "1" } });
+  assert.ok(m.rows.every((r) => r.amount === ""));
+  assert.equal(m.total, null);
+  assert.deepEqual(m.rows.map((r) => [r.name, r.quantity]), [["Light Scheduler", "2 seats"], ["Viewer seat", "1 seat"]]);
+  assert.equal(m.button, "Start your 14-day Demo");
+  const noTrial = cardModel({
+    offer: { ...offer, terms: { ...offer.terms, monthly: { ...offer.terms.monthly, trial: null } } },
+    api: null,
+    originSet: true,
+    chosen: {},
+  });
+  assert.equal(noTrial.demo, null);
+  assert.equal(noTrial.button, "Create your account");
+});
+
+test("cardModel: Chargebee not read (pricesKnown false, no trials) still promises the Demo", () => {
+  const unread = {
+    ...offer,
+    pricesKnown: false,
+    terms: {
+      monthly: { ...offer.terms.monthly, trial: null },
+      yearly: { ...offer.terms.yearly, trial: null },
+    },
+  };
+  for (const a of [api, null]) {
+    const m = cardModel({ offer: unread, api: a, originSet: true, chosen: {} });
+    assert.equal(m.button, "Start your 30-day Demo");
+    assert.equal(m.total, null);
+  }
+});
+
+test("localTrialWords and the product's trialWords", () => {
+  assert.equal(localTrialWords({ period: 14, unit: "day" }), "14-day");
+  assert.equal(localTrialWords({ period: 1, unit: "month" }), "1-month");
+  assert.equal(localTrialWords({ period: 2, unit: "week" }), "2-week");
+  assert.equal(localTrialWords({ period: 2, unit: "fortnight" }), "");
+  assert.equal(localTrialWords(null), "");
+  // The product words a week as "year"; the card keeps Chargebee's length.
+  const weeks = { ...offer, terms: { ...offer.terms, monthly: { ...offer.terms.monthly, trial: { period: 2, unit: "week" } } } };
+  assert.equal(cardModel({ offer: weeks, api, originSet: true, chosen: {} }).button, "Start your 2-week Demo");
+});
+
+test("cardModel: Viewer seats per full seat from the offer, a saving under 1%, another currency", () => {
+  assert.equal(cardModel({ offer: { ...offer, perSeat: 5 }, api, originSet: true, chosen: {} }).pickNote,
+    "Each full seat brings 5 Viewer seats at no charge.");
+  const unit = (t, c) => ({ ...t, units: { ...t.units, "light-scheduler": { ...t.units["light-scheduler"], unit: c } } });
+  const thin = { ...offer, terms: { monthly: unit(offer.terms.monthly, 4000), yearly: unit(offer.terms.yearly, 47900) } };
+  // 12 x 40 = 480; less 479 = 1; 1 / 480 = 0.2% -> 0.
+  assert.equal(cardModel({ offer: thin, api, originSet: true, chosen: { term: "yearly" } }).saving, "– save $1.00");
+  const euros = cardModel({ offer: { ...offer, currency: "EUR" }, api, originSet: true, chosen: {} });
+  assert.equal(euros.total, null);
+  assert.ok(euros.rows.every((r) => r.amount === ""));
 });
 
 test("cardModel: prices not known, a returning or unknown Demo, sign-up closed, origin unset", () => {
@@ -220,7 +298,8 @@ test("cardModel survives an arithmetic that throws or returns nonsense", () => {
   const broken = { ...api, pick: () => { throw new Error("x"); }, trialWords: () => "<b>soon</b>" };
   const m = cardModel({ offer, api: broken, originSet: true, chosen: { seats: "2" } });
   assert.equal(m.total, null);
-  assert.equal(m.button, "Start your 30-day Demo");
+  // The product's words refused: Chargebee's length, worded by the site.
+  assert.equal(m.button, "Start your 14-day Demo");
   assert.equal(m.seats, 2);
 });
 
@@ -234,7 +313,7 @@ test("cardModel without per-seat units: the offer's own lines at the defaults on
   };
   const atDefaults = cardModel({ offer: noUnits, api, originSet: true, chosen: { seats: "1", viewers: "0", term: "monthly" } });
   assert.equal(atDefaults.total, "$40.00 a month");
-  assert.deepEqual(atDefaults.rows.map((r) => r.amount), ["$0.00", "$40.00"]);
+  assert.deepEqual(atDefaults.rows.map((r) => r.amount), ["$40.00"]);
   assert.equal(atDefaults.saving, "– save 20% ($96.00)");
   const changed = cardModel({ offer: noUnits, api, originSet: true, chosen: { seats: "3", viewers: "0", term: "monthly" } });
   assert.equal(changed.total, null);

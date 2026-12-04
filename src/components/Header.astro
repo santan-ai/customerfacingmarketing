@@ -3,6 +3,10 @@ import { headerDemo, primaryNav, signInLabel } from "../content/copy";
 import { appOrigin } from "../lib/app-origin";
 
 const pathname = Astro.url.pathname;
+// On /pricing the Demo button goes to the card on the page (not to itself),
+// and the card's script words it as the card's own button (KAN-285).
+const onPricing = (pathname.replace(/\/$/, "") || "/") === headerDemo.href;
+const demoHref = onPricing ? "#subscription-heading" : headerDemo.href;
 
 function isCurrent(href: string): boolean {
   const target = href.replace(/\/$/, "") || "/";
@@ -48,7 +52,7 @@ function isCurrent(href: string): boolean {
       {
         appOrigin && (
           <li class="nav-demo">
-            <a class="cta cta-primary nav-cta" href={headerDemo.href}>
+            <a class="cta cta-primary nav-cta" href={demoHref} data-header-demo>
               {headerDemo.label}
             </a>
           </li>
@@ -83,7 +87,7 @@ function isCurrent(href: string): boolean {
         {
           appOrigin && (
             <li class="nav-demo">
-              <a class="cta cta-primary nav-cta" href={headerDemo.href}>
+              <a class="cta cta-primary nav-cta" href={demoHref} data-header-demo>
                 {headerDemo.label}
               </a>
             </li>

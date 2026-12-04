@@ -319,12 +319,26 @@ function safe<T>(fn: () => T): T | null {
   }
 }
 
-function trialWordsOf(api: SantanOfferApi | null, trial: Trial | null): string {
-  if (!api) return FALLBACK_TRIAL_WORDS;
-  const words = safe(() => api.trialWords(trial));
-  return typeof words === "string" && /^\d{1,3}-(day|week|month|year)$/.test(words)
-    ? words
-    : FALLBACK_TRIAL_WORDS;
+const TRIAL_WORDS = /^\d{1,3}-(day|week|month|year)$/;
+
+/** Chargebee's length in the card's words ("14-day"); "" for a unit it does not know. */
+export function localTrialWords(trial: Trial | null): string {
+  if (!trial || !Number.isInteger(trial.period) || trial.period < 1 || trial.period > 999) return "";
+  const unit = /^(day|week|month|year)s?$/i.exec(trial.unit);
+  return unit ? `${trial.period}-${unit[1].toLowerCase()}` : "";
+}
+
+/**
+ * The Demo's length for a trial the offer gave: the product's trialWords when
+ * it answers in the card's words and agrees on the number, else the site's own
+ * formatting of the same length (so a missing or failed billing-offer.js never
+ * turns Chargebee's 14 days into "30-day"), else the KAN-76 fallback.
+ */
+function trialWordsOf(api: SantanOfferApi | null, trial: Trial): string {
+  const local = localTrialWords(trial);
+  const words = api ? safe(() => api.trialWords(trial)) : null;
+  if (typeof words === "string" && TRIAL_WORDS.test(words) && (!local || words === local)) return words;
+  return local || FALLBACK_TRIAL_WORDS;
 }
 
 function isPick(p: unknown): p is Pick {
@@ -368,7 +382,8 @@ export function cardModel(input: CardInput): CardModel {
       viewersMin = p.viewersMin;
       seats = p.seats;
       viewers = p.viewers;
-      per = p.per;
+      // Not p.per: with no account the product's pick() always says 3; the
+      // offer's perSeat is the server's VIEWERS_PER_SEAT (as signup.js uses).
     }
   }
 
@@ -396,13 +411,16 @@ export function cardModel(input: CardInput): CardModel {
   // Without per-seat units, the offer's own lines (admin.js's fallback) fit
   // only the offer's default counts; once a count changes, no amounts.
   const atDefaults = seats === defaults.seats && viewers === defaults.viewers;
-  if (api && offer && T && pick && offer.pricesKnown && countsValid && (hasUnits || atDefaults)) {
+  // money() writes "$": no amounts in any other currency rather than a wrong symbol.
+  const dollars = !!offer && offer.currency === "USD";
+  if (api && offer && T && pick && offer.pricesKnown && dollars && countsValid && (hasUnits || atDefaults)) {
     const L = hasUnits
       ? safe(() => api.lines(T, pick as Pick))
       : { lines: T.lines, total: T.total };
     if (L && Array.isArray(L.lines) && L.lines.length > 0) {
       priced = L.lines.every((l) => l.amount !== null);
-      rows = L.lines.map((l) => ({
+      // The plan line Chargebee prices at $0.00 says nothing to a buyer: not shown.
+      rows = L.lines.filter((l) => !(l.kind === "plan" && l.amount === 0)).map((l) => ({
         kind: String(l.kind),
         name: String(l.name),
         description: l.description ? String(l.description) : null,
@@ -424,7 +442,8 @@ export function cardModel(input: CardInput): CardModel {
     }
     const s = hasUnits ? safe(() => api.saving(offer, pick as Pick)) : offer.saving;
     if (priced && s && typeof s.amount === "number" && typeof s.pct === "number" && s.amount > 0) {
-      saving = `– save ${s.pct}% (${format(s.amount)})`;
+      // The product rounds the share down, so under 1% it is 0: say the amount alone.
+      saving = s.pct >= 1 ? `– save ${s.pct}% (${format(s.amount)})` : `– save ${format(s.amount)}`;
     }
   }
 
@@ -444,9 +463,12 @@ export function cardModel(input: CardInput): CardModel {
     saving = null;
   }
 
-  // The 30-day fallback only when the offer or the script could not be read
-  // (KAN-76). Known to have no Demo (no trial, a returning account, or
-  // Chargebee could not say): no Demo promised, and the button says so.
+  // The Demo comes from the offer alone; billing-offer.js only words it.
+  // The 30-day fallback (KAN-76) when the offer could not be read, or when it
+  // was read but Chargebee's catalog was not (pricesKnown false: the server
+  // then sends no trial, which does not mean there is none -- sign-up still
+  // starts a Demo). Known to have no Demo (no trial with prices known, or a
+  // returning account): no Demo promised, and the button says so.
   let demo: string | null;
   let button: string;
   if (offer && offer.returning) {
@@ -455,11 +477,11 @@ export function cardModel(input: CardInput): CardModel {
   } else if (offer && offer.demoUnknown) {
     demo = WORDS.demoUnknown;
     button = WORDS.createAccount;
-  } else if (offer && api && T && !T.trial) {
+  } else if (offer && offer.pricesKnown && T && !T.trial) {
     demo = null;
     button = WORDS.createAccount;
   } else {
-    const len = offer && api && T ? trialWordsOf(api, T.trial) : FALLBACK_TRIAL_WORDS;
+    const len = offer && offer.pricesKnown && T && T.trial ? trialWordsOf(input.api, T.trial) : FALLBACK_TRIAL_WORDS;
     demo = demoSentence(len);
     button = demoButton(len);
   }

@@ -60,7 +60,9 @@ Visitor
 
 The marketing origin never sets a session, never takes a card, and never creates a user.
 
-**Content security policy** *(4 December 2026, KAN-285)*, wherever the site is hosted: `script-src 'self' {origin}` (the card loads `{origin}/billing-offer.js`), `connect-src {origin}` (the offer, fetched with `credentials: 'omit'`) and `form-action {origin}` (the card's GET to sign-up). `{origin}` is the value of `PUBLIC_SANTAN_APP_ORIGIN`. The product must answer the offer with CORS headers that allow this site's origin.
+**Content security policy** *(4 December 2026, KAN-285)*, wherever the site is hosted: `default-src 'self'; script-src 'self' {origin}; connect-src 'self' {origin}; form-action 'self' {origin}; base-uri 'self'; frame-ancestors 'none'`. `script-src` admits `{origin}/billing-offer.js`; the site has no inline script (the contact form's intent preselect is bundled). `connect-src` admits the offer, fetched with `credentials: 'omit'`. `form-action` needs `'self'` for the contact form and `{origin}` for the card's GET to sign-up. `{origin}` is the value of `PUBLIC_SANTAN_APP_ORIGIN`. The product must answer the offer with CORS headers that allow this site's origin: `SANTAN_SITE_ORIGINS` must list every origin the site is served from, exactly (`https://santan.ai`, and `https://www.santan.ai` if it serves pages); on a mismatch the card quietly shows no prices.
+
+**What `{origin}/billing-offer.js` can do.** It runs as santan.ai, with the page's full privileges, and cannot carry Subresource Integrity because it changes with every deploy of the product. That is the cost of taking the arithmetic from the product rather than a copy (register 33 D191 row 25). The card checks the shape of `window.SantanOffer`, accepts only Demo words of the form `14-day`, and writes everything as text; the origin rule refuses localhost and IP addresses in a built site. Point `PUBLIC_SANTAN_APP_ORIGIN` only at production.
 
 ## 4. Proposed repository layout
 

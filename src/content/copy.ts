@@ -69,7 +69,7 @@ export const paymentIntent =
 
 /** Static, so 30-day (KAN-76); the pricing card reads the length from Chargebee. */
 export const trialNote =
-  "A new account starts with a 30-day Demo when it subscribes. Nothing is charged until the Demo ends." as const;
+  "A new account starts with a 30-day Demo when it subscribes. Nothing is charged until the Demo ends, and you can cancel before then." as const;
 
 /** The subscription card on /pricing (KAN-285). Never “free trial” (A183). */
 export const pricing = {

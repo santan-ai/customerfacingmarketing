@@ -44,7 +44,7 @@ Type (font family) was not in the Q11 drop. Until supplied, self-host a grotesqu
 | Q22 | Chatbot | Do not add unless asked |
 | Q23 | Payment provider | ~~Do not add. There is no checkout~~ *(4 December 2026, KAN-285)* **Resolved:** Chargebee, Stripe the gateway (register 33 D191, D192), inside Santan. Not on this site |
 | Q24 | Trademark claim on “Santan” (L9) | Do not claim ® or ™ |
-| Q25 | Whether nav should say **Buying** or **Pricing** | ~~Recommendation: label **Buying**, path `/buying`, redirect `/pricing` → `/buying`~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* **Resolved:** **Pricing**, `/pricing`; `/buying` redirects 301 to `/pricing` (Drew: “Merge into /pricing”) |
+| Q25 | Whether nav should say **Buying** or **Pricing** | ~~Recommendation: label **Buying**, path `/buying`, redirect `/pricing` → `/buying`~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* **Resolved:** **Pricing**, `/pricing`; `/buying` redirects to `/pricing` (a meta-refresh page in the static build, a 301 once the host is set up, KAN-183) (Drew: “Merge into /pricing”) |
 
 ## Decisions already made (do not reopen in copy)
 

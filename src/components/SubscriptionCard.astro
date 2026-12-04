@@ -167,6 +167,12 @@ const d = DEFAULT_CHOICE;
     font-weight: 600;
   }
 
+  /* "$1,332.00 a year ($111.00 a month)" must wrap on a phone, or the card
+     scrolls sideways once prices load. */
+  .subscription-card tfoot td:last-child {
+    white-space: normal;
+  }
+
   .subscription-card .subscription-desc,
   .subscription-card .subscription-quiet,
   .subscription-card .subscription-tax {

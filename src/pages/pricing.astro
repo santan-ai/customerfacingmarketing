@@ -69,9 +69,9 @@ import { appOrigin } from "../lib/app-origin";
           <h2>How you pay</h2>
           <p>{paymentIntent}</p>
         </section>
-        <section>
+        <section data-demo-section>
           <h2>The Demo</h2>
-          <p>{trialNote}</p>
+          <p data-demo-note>{trialNote}</p>
         </section>
       </div>
 
@@ -95,7 +95,7 @@ import { appOrigin } from "../lib/app-origin";
         <h2>AI</h2>
         <p>{aiCommercials}</p>
         <p>{aiMetering}</p>
-        <CtaRow emphasis="equal" />
+        {appOrigin && <CtaRow emphasis="equal" />}
       </section>
     </div>
   </div>

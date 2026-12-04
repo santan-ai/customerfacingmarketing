@@ -5,6 +5,14 @@ export default defineConfig({
   site: "https://santan.ai",
   output: "static",
   trailingSlash: "never",
+  // No inline scripts (KAN-285): every script is a file under /_astro/, so the
+  // content security policy's script-src needs no hash or 'unsafe-inline'
+  // (docs/implementation-plan.md).
+  vite: {
+    build: {
+      assetsInlineLimit: 0,
+    },
+  },
   integrations: [
     sitemap({
       filter: (page) => {

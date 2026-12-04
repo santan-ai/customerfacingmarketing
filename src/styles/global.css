@@ -82,6 +82,26 @@ body {
   cursor: pointer;
   font-weight: 600;
   color: var(--color-dark-blue);
+  /* A 44px target without growing the header. */
+  padding: 0.625rem 0.75rem;
+  margin: -0.625rem -0.75rem;
+}
+
+/* The open menu is a full-width panel under the header, not a column
+   squeezed beside the logo. */
+.nav-disclosure nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: 0 var(--inset) var(--space-sm);
+  background: var(--color-white-smoke);
+  border-bottom: 1px solid var(--color-dark-blue);
+}
+
+.nav-disclosure .nav-list a:not(.nav-cta) {
+  display: block;
+  padding: 0.625rem 0;
 }
 
 .nav-list {
@@ -98,6 +118,7 @@ body {
   color: var(--color-dark-blue);
   text-decoration: none;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .nav-list a:hover,
@@ -413,6 +434,11 @@ a {
     grid-template-columns: 1fr 1fr;
   }
 
+}
+
+/* The desktop nav from 64rem: below that, Product, Pricing, Security,
+   Contact, Sign in and the Demo button do not fit on one line (KAN-285). */
+@media (min-width: 64rem) {
   .nav-desktop {
     display: block;
   }

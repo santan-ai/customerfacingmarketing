@@ -30,7 +30,7 @@ Gate 1, owned by marketing. A stranger should be able to:
 | --- | --- |
 | `/` | Home |
 | `/product` | Product (Light Scheduler now; later modules named as later) |
-| ~~`/buying`~~ | ~~How buying works (modules and named seats; no prices)~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25: “Merge into /pricing”; `/buying` redirects 301 to `/pricing`)* |
+| ~~`/buying`~~ | ~~How buying works (modules and named seats; no prices)~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25: “Merge into /pricing”; `/buying` redirects to `/pricing`: a meta-refresh page in the static build, a 301 once the host is set up, KAN-183)* |
 | `/pricing` | Pricing: the subscription card (seats, term, Chargebee's prices, the Demo, a GET to `{origin}/signup.html`), the invoice and purchase-order route, and how buying works |
 | `/security` | Security, including the CUI statement |
 | `/contact` | ~~Demo or quote request~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* Walkthrough or quote request |
@@ -85,14 +85,14 @@ Do not pick a final application hostname in this repo.
 
 | Variable | Value | Effect |
 | --- | --- | --- |
-| `PUBLIC_SANTAN_APP_ORIGIN` | The Santan application's origin, e.g. `https://app.example.invalid`: https (http only for localhost), no path, query or fragment | Unset or empty: no Sign in, no header Demo button, and `/pricing` shows the card without amounts, “Sign-up is not open yet.” and the walkthrough and quote buttons. Set: Sign in to `{origin}/`, “Start your 30-day Demo” to `/pricing`, and the card's form to `{origin}/signup.html`; the card reads `{origin}/api/public/offer` and `{origin}/billing-offer.js` in the browser. **Invalid: the build fails** |
+| `PUBLIC_SANTAN_APP_ORIGIN` | The Santan application's origin, e.g. `https://app.example.invalid`: https to a DNS name (http://localhost only under `astro dev`), no path, query or fragment | Unset or empty: no Sign in, no header Demo button, and `/pricing` shows the card without amounts, “Sign-up is not open yet.” and the walkthrough and quote buttons. Set: Sign in to `{origin}/`, “Start your 30-day Demo” to `/pricing`, and the card's form to `{origin}/signup.html`; the card reads `{origin}/api/public/offer` and `{origin}/billing-offer.js` in the browser. **Invalid: the build fails** |
 
 ```sh
 npm ci
 npm run check
-npm test                       # test/*.test.mjs: the card's model against a stub of billing-offer.js
+npm test                       # test/*.test.mjs: the card's model against the product's billing-offer.js (a pinned copy)
 npm run build                  # origin unset
 PUBLIC_SANTAN_APP_ORIGIN=https://app.example.invalid npm run build
 ```
 
-CI builds it both ways and once with an invalid value, which must fail. `e2e/pricing.spec.mjs` is an optional browser check, not in CI; its header says how to run it. The content security policy, wherever the site is hosted, needs `script-src 'self' {origin}`, `connect-src {origin}` and `form-action {origin}` (docs/implementation-plan.md).
+CI builds it both ways and once with an invalid value, which must fail. `e2e/pricing.spec.mjs` is an optional browser check, not in CI; its header says how to run it. The content security policy, wherever the site is hosted, needs `script-src 'self' {origin}`, `connect-src 'self' {origin}` and `form-action 'self' {origin}` (the full policy and what `billing-offer.js` can do are in docs/implementation-plan.md).

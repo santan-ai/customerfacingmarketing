@@ -8,4 +8,5 @@ import { parseAppOrigin } from "./parse-app-origin";
  */
 export const appOrigin: string | null = parseAppOrigin(
   import.meta.env.PUBLIC_SANTAN_APP_ORIGIN,
+  { allowLocal: import.meta.env.DEV },
 );
