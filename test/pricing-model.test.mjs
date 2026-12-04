@@ -96,7 +96,8 @@ test("parseOffer accepts the product's offer and refuses anything else", () => {
   assert.equal(parseOffer({ terms: { monthly: { lines: "x" }, yearly: { lines: [] } } }), null);
   const bare = parseOffer({ terms: { monthly: { lines: [] }, yearly: { lines: [] } } });
   assert.equal(bare.pricesKnown, false);
-  assert.equal(bare.signupOpen, false);
+  assert.equal(bare.signupOpen, true);
+  assert.equal(parseOffer({ ...raw, signupOpen: false }).signupOpen, false);
   assert.deepEqual(bare.defaults, { seats: 1, viewers: 0, term: "monthly" });
 });
 
@@ -146,7 +147,7 @@ test("cardModel with the offer: 3 seats, 2 Viewers, yearly", () => {
   assert.equal(m.saving, "– save 20% ($348.00)");
 });
 
-test("cardModel marks a count out of range and clamps what it prices", () => {
+test("cardModel marks a count out of range and shows no amounts for it", () => {
   const m = cardModel({ offer, api, originSet: true, chosen: { seats: "0", viewers: "", term: "monthly" } });
   assert.equal(m.invalid.seats, true);
   assert.equal(m.invalid.viewers, true);
@@ -156,6 +157,19 @@ test("cardModel marks a count out of range and clamps what it prices", () => {
   const big = cardModel({ offer, api, originSet: true, chosen: { seats: "1001", viewers: "0" } });
   assert.equal(big.invalid.seats, true);
   assert.equal(big.seats, 1000);
+  for (const chosen of [
+    { seats: "0", viewers: "", term: "monthly" },
+    { seats: "5000", viewers: "0", term: "yearly" },
+    { seats: "", viewers: "0" },
+    { seats: "2.5", viewers: "0" },
+    { seats: "2", viewers: "-2" },
+  ]) {
+    const bad = cardModel({ offer, api, originSet: true, chosen });
+    assert.ok(bad.invalid.seats || bad.invalid.viewers, JSON.stringify(chosen));
+    assert.equal(bad.total, null, JSON.stringify(chosen));
+    assert.equal(bad.saving, null, JSON.stringify(chosen));
+    assert.ok(bad.rows.every((r) => r.amount === "" && r.quantity === ""), JSON.stringify(chosen));
+  }
 });
 
 test("cardModel without the offer: no amounts, 30-day", () => {
@@ -183,13 +197,18 @@ test("cardModel: prices not known, a returning or unknown Demo, sign-up closed, 
   assert.ok(unknown.rows.every((r) => r.amount === ""));
   const demoUnknown = cardModel({ offer: { ...offer, demoUnknown: true }, api, originSet: true, chosen: {} });
   assert.equal(demoUnknown.demo, "Whether the subscription starts with a Demo is shown after sign-up.");
+  assert.equal(demoUnknown.button, "Create your account");
+  const returning = cardModel({ offer: { ...offer, returning: true }, api, originSet: true, chosen: {} });
+  assert.equal(returning.demo, "Billing starts when you subscribe: there is no Demo.");
+  assert.equal(returning.button, "Create your account");
   const noTrial = cardModel({
     offer: { ...offer, terms: { ...offer.terms, monthly: { ...offer.terms.monthly, trial: null } } },
     api,
     originSet: true,
     chosen: {},
   });
-  assert.equal(noTrial.button, "Start your 30-day Demo");
+  assert.equal(noTrial.demo, null);
+  assert.equal(noTrial.button, "Create your account");
   const closed = cardModel({ offer: { ...offer, signupOpen: false }, api, originSet: true, chosen: {} });
   assert.equal(closed.signupClosed, true);
   const unset = cardModel({ offer: null, api: null, originSet: false, chosen: {} });
@@ -203,4 +222,23 @@ test("cardModel survives an arithmetic that throws or returns nonsense", () => {
   assert.equal(m.total, null);
   assert.equal(m.button, "Start your 30-day Demo");
   assert.equal(m.seats, 2);
+});
+
+test("cardModel without per-seat units: the offer's own lines at the defaults only", () => {
+  const noUnits = {
+    ...offer,
+    terms: {
+      monthly: { ...offer.terms.monthly, units: null },
+      yearly: { ...offer.terms.yearly, units: null },
+    },
+  };
+  const atDefaults = cardModel({ offer: noUnits, api, originSet: true, chosen: { seats: "1", viewers: "0", term: "monthly" } });
+  assert.equal(atDefaults.total, "$40.00 a month");
+  assert.deepEqual(atDefaults.rows.map((r) => r.amount), ["$0.00", "$40.00"]);
+  assert.equal(atDefaults.saving, "– save 20% ($96.00)");
+  const changed = cardModel({ offer: noUnits, api, originSet: true, chosen: { seats: "3", viewers: "0", term: "monthly" } });
+  assert.equal(changed.total, null);
+  assert.equal(changed.saving, null);
+  assert.ok(changed.rows.every((r) => r.amount === ""));
+  assert.equal(changed.pricesNote, "Prices are shown after sign-up.");
 });

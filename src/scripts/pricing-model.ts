@@ -101,6 +101,7 @@ export const WORDS = {
   testSite: "Chargebee test site: no real charge. Prices are placeholders.",
   demoUnknown: "Whether the subscription starts with a Demo is shown after sign-up.",
   returning: "Billing starts when you subscribe: there is no Demo.",
+  createAccount: "Create your account",
 } as const;
 
 export function demoSentence(len: string): string {
@@ -243,7 +244,8 @@ export function parseOffer(raw: unknown): Offer | null {
       term: asTerm(d.term) ?? DEFAULT_CHOICE.term,
     },
     pricesAt: typeof raw.pricesAt === "string" ? raw.pricesAt : null,
-    signupOpen: raw.signupOpen === true,
+    // Only an explicit false closes sign-up; a missing field does not.
+    signupOpen: raw.signupOpen !== false,
     terms: { monthly, yearly },
     saving,
   };
@@ -289,7 +291,8 @@ export interface CardModel {
   saving: string | null;
   pricesNote: string | null;
   pickNote: string;
-  demo: string;
+  /** null: no Demo sentence (the offer says there is none). */
+  demo: string | null;
   button: string;
   signupClosed: boolean;
   testSite: boolean;
@@ -386,8 +389,17 @@ export function cardModel(input: CardInput): CardModel {
   let saving: string | null = null;
   let priced = false;
 
-  if (api && offer && T && pick && offer.pricesKnown) {
-    const L = safe(() => api.lines(T, pick as Pick));
+  // No amounts for a count out of range: never a price for a number the
+  // visitor did not choose.
+  const countsValid = !invalid.seats && !invalid.viewers;
+  const hasUnits = !!(T && T.units && T.units["light-scheduler"]);
+  // Without per-seat units, the offer's own lines (admin.js's fallback) fit
+  // only the offer's default counts; once a count changes, no amounts.
+  const atDefaults = seats === defaults.seats && viewers === defaults.viewers;
+  if (api && offer && T && pick && offer.pricesKnown && countsValid && (hasUnits || atDefaults)) {
+    const L = hasUnits
+      ? safe(() => api.lines(T, pick as Pick))
+      : { lines: T.lines, total: T.total };
     if (L && Array.isArray(L.lines) && L.lines.length > 0) {
       priced = L.lines.every((l) => l.amount !== null);
       rows = L.lines.map((l) => ({
@@ -410,36 +422,46 @@ export function cardModel(input: CardInput): CardModel {
         priced = false;
       }
     }
-    const s = safe(() => api.saving(offer, pick as Pick));
+    const s = hasUnits ? safe(() => api.saving(offer, pick as Pick)) : offer.saving;
     if (priced && s && typeof s.amount === "number" && typeof s.pct === "number" && s.amount > 0) {
       saving = `– save ${s.pct}% (${format(s.amount)})`;
     }
   }
 
   if (!priced) {
-    // No amounts: the names Chargebee gave, else the site's own, and the counts.
+    // No amounts: the names Chargebee gave, else the site's own, and the counts
+    // (names only when a count is out of range).
     const unitName = (kind: string, fallback: string): { name: string; description: string | null } => {
       const u = T && T.units ? T.units[kind] : undefined;
       return u ? { name: u.name, description: u.description } : { name: fallback, description: null };
     };
-    rows = [{ kind: "light-scheduler", ...unitName("light-scheduler", "Light Scheduler"), quantity: plural(seats, "seat", "seats"), amount: "" }];
+    rows = [{ kind: "light-scheduler", ...unitName("light-scheduler", "Light Scheduler"), quantity: countsValid ? plural(seats, "seat", "seats") : "", amount: "" }];
     if (viewers > 0) {
-      rows.push({ kind: "viewer", ...unitName("viewer", "Viewer seats"), quantity: plural(viewers, "seat", "seats"), amount: "" });
+      rows.push({ kind: "viewer", ...unitName("viewer", "Viewer seats"), quantity: countsValid ? plural(viewers, "seat", "seats") : "", amount: "" });
     }
     total = null;
     totalNote = null;
     saving = null;
   }
 
-  let demo: string;
-  let len = FALLBACK_TRIAL_WORDS;
+  // The 30-day fallback only when the offer or the script could not be read
+  // (KAN-76). Known to have no Demo (no trial, a returning account, or
+  // Chargebee could not say): no Demo promised, and the button says so.
+  let demo: string | null;
+  let button: string;
   if (offer && offer.returning) {
     demo = WORDS.returning;
+    button = WORDS.createAccount;
   } else if (offer && offer.demoUnknown) {
     demo = WORDS.demoUnknown;
+    button = WORDS.createAccount;
+  } else if (offer && api && T && !T.trial) {
+    demo = null;
+    button = WORDS.createAccount;
   } else {
-    len = trialWordsOf(api, T ? T.trial : null);
+    const len = offer && api && T ? trialWordsOf(api, T.trial) : FALLBACK_TRIAL_WORDS;
     demo = demoSentence(len);
+    button = demoButton(len);
   }
 
   const signupClosed = !originSet || (offer !== null && !offer.signupOpen);
@@ -465,7 +487,7 @@ export function cardModel(input: CardInput): CardModel {
     pricesNote: priced ? null : WORDS.pricesAfterSignup,
     pickNote: pickNote(per),
     demo,
-    button: demoButton(len),
+    button,
     signupClosed,
     testSite: offer ? offer.testSite : false,
     status,
