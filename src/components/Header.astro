@@ -97,3 +97,20 @@ function isCurrent(href: string): boolean {
     </nav>
   </details>
 </header>
+
+<script>
+  // The menu closes when one of its links is followed (an in-page link would
+  // otherwise leave it open over the page), and on Escape.
+  const menu = document.querySelector<HTMLDetailsElement>(".nav-disclosure");
+  if (menu) {
+    menu.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("a")) menu.open = false;
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      }
+    });
+  }
+</script>

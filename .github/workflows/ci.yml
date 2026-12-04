@@ -60,13 +60,14 @@ jobs:
       # Each must fail, and fail on the origin rule (not on something else).
       - name: A build with an invalid origin fails
         run: |
-          for bad in http://app.example.invalid https://app.example.invalid/path http://localhost:8080 https://127.0.0.1; do
-            if PUBLIC_SANTAN_APP_ORIGIN="$bad" npm run build > build.log 2>&1; then
+          for bad in http://app.example.invalid https://app.example.invalid/path http://localhost:8080 https://127.0.0.1 https://app.localhost; do
+            log="$RUNNER_TEMP/build.log"
+            if PUBLIC_SANTAN_APP_ORIGIN="$bad" npm run build > "$log" 2>&1; then
               echo "The build accepted an invalid PUBLIC_SANTAN_APP_ORIGIN: $bad" >&2
               exit 1
             fi
-            if ! grep -q 'PUBLIC_SANTAN_APP_ORIGIN must' build.log; then
-              cat build.log >&2
+            if ! grep -q 'PUBLIC_SANTAN_APP_ORIGIN must' "$log"; then
+              cat "$log" >&2
               echo "The build with $bad failed, but not on the origin rule" >&2
               exit 1
             fi

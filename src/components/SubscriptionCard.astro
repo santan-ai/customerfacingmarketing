@@ -173,6 +173,19 @@ const d = DEFAULT_CHOICE;
     white-space: normal;
   }
 
+  /* 1000 seats yearly ("1000 seats × $384.00", "$384,000.00") must fit a
+     320px screen too. */
+  .subscription-card td {
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 30rem) {
+    .subscription-card th:last-child,
+    .subscription-card td:last-child {
+      white-space: normal;
+    }
+  }
+
   .subscription-card .subscription-desc,
   .subscription-card .subscription-quiet,
   .subscription-card .subscription-tax {

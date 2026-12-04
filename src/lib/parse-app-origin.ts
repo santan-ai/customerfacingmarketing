@@ -8,15 +8,19 @@
  * query or fragment (a single trailing "/" is allowed). http://localhost
  * (or 127.0.0.1, [::1]) only when `allowLocal` is set, which app-origin.ts
  * does for `astro dev` alone: a built site that runs a script from the
- * visitor's own machine would run whatever listens there.
+ * visitor's own machine would run whatever listens there. For the same
+ * reason a built site refuses the names that resolve to the visitor's own
+ * machine or a private network (*.localhost, *.local, *.internal,
+ * *.localdomain, localhost.*).
  * Anything else throws, so a build with a bad value fails instead of
- * shipping links that go nowhere. The platform's domain is santanpc.com
- * (register 33 D134); it is never written into this repository.
+ * shipping links that go nowhere. The value is set at deploy, not written
+ * into this repository's code.
  */
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
 const DNS_NAME = /^(?!-)[a-z0-9-]{1,63}(?<!-)(\.(?!-)[a-z0-9-]{1,63}(?<!-))+$/;
-const IPV4ISH = /^[0-9.]+$|^\[/;
+const IPV4ISH = /^[0-9.]+$/;
+const PRIVATE_NAME = /(^|\.)(localhost|local|internal|localdomain)$|^localhost\./;
 
 export function parseAppOrigin(
   raw: string | undefined | null,
@@ -36,7 +40,8 @@ export function parseAppOrigin(
       `PUBLIC_SANTAN_APP_ORIGIN must be https (http only for localhost under astro dev): ${JSON.stringify(value)}`,
     );
   }
-  if (!local && (!DNS_NAME.test(url.hostname) || IPV4ISH.test(url.hostname) || LOCAL_HOSTS.has(url.hostname))) {
+  const host = url.hostname;
+  if (!local && (!DNS_NAME.test(host) || IPV4ISH.test(host) || PRIVATE_NAME.test(host))) {
     throw new Error(
       `PUBLIC_SANTAN_APP_ORIGIN must name a DNS host, not an IP address or localhost: ${JSON.stringify(value)}`,
     );

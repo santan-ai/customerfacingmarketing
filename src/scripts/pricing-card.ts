@@ -13,6 +13,7 @@
  */
 import {
   cardModel,
+  choiceFromSearch,
   parseOffer,
   resolveArithmetic,
   WORDS,
@@ -243,6 +244,11 @@ export function start(): void {
     setChoice(form, { seats: m.seats, viewers: m.viewers });
   });
 
+  // A choice in the address (?seats=&viewers=&term=) at once, before the
+  // offer: what it names is kept when the offer's defaults arrive.
+  const fromAddress = touched ? {} : choiceFromSearch(window.location.search);
+  setChoice(form, fromAddress);
+
   // The static rows follow the inputs at once (a restored choice included),
   // before the offer arrives.
   update(false);
@@ -251,15 +257,9 @@ export function start(): void {
     ([offerResult]) => {
       offer = offerResult.status === "fulfilled" ? offerResult.value : null;
       api = resolveArithmetic(window);
-      if (!touched) {
-        if (offer) setChoice(form, offer.defaults);
-        if (api) {
-          try {
-            setChoice(form, api.choice(window.location.search) ?? {});
-          } catch {
-            // A choice that cannot be read leaves the defaults.
-          }
-        }
+      if (!touched && offer) {
+        // The offer's defaults, except where the address chose.
+        setChoice(form, { ...offer.defaults, ...fromAddress });
       }
       update(false);
     },

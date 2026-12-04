@@ -159,6 +159,28 @@ export function signupUrl(
   return `${origin.replace(/\/+$/, "")}/signup.html?${query.toString()}`;
 }
 
+/**
+ * ?seats=&viewers=&term= from the page's address, by the product's own rule
+ * (billing-offer.js choice(): 1 to 4 digits, seats 1 to 1000, Viewer seats 0
+ * to 1000, monthly or yearly; anything else dropped). Read here, at once, so
+ * a choice in the address does not wait on, or depend on, the product's file.
+ */
+export function choiceFromSearch(search: string): Chosen {
+  const q = new URLSearchParams(search);
+  const out: Chosen = {};
+  const n = (k: string, min: number): number | undefined => {
+    const v = q.get(k);
+    return v !== null && /^\d{1,4}$/.test(v) && +v >= min && +v <= FALLBACK_MAX_SEATS ? +v : undefined;
+  };
+  const seats = n("seats", 1);
+  const viewers = n("viewers", 0);
+  const term = asTerm(q.get("term"));
+  if (seats !== undefined) out.seats = seats;
+  if (viewers !== undefined) out.viewers = viewers;
+  if (term) out.term = term;
+  return out;
+}
+
 function isRecord(v: unknown): v is Record<string, unknown> {
   return typeof v === "object" && v !== null && !Array.isArray(v);
 }
@@ -420,7 +442,8 @@ export function cardModel(input: CardInput): CardModel {
     if (L && Array.isArray(L.lines) && L.lines.length > 0) {
       priced = L.lines.every((l) => l.amount !== null);
       // The plan line Chargebee prices at $0.00 says nothing to a buyer: not shown.
-      rows = L.lines.filter((l) => !(l.kind === "plan" && l.amount === 0)).map((l) => ({
+      const shown = L.lines.filter((l) => !(l.kind === "plan" && l.amount === 0));
+      rows = (shown.length > 0 ? shown : L.lines).map((l) => ({
         kind: String(l.kind),
         name: String(l.name),
         description: l.description ? String(l.description) : null,
@@ -481,7 +504,8 @@ export function cardModel(input: CardInput): CardModel {
     demo = null;
     button = WORDS.createAccount;
   } else {
-    const len = offer && offer.pricesKnown && T && T.trial ? trialWordsOf(input.api, T.trial) : FALLBACK_TRIAL_WORDS;
+    // Chargebee's length whenever the offer carries one.
+    const len = offer && T && T.trial ? trialWordsOf(input.api, T.trial) : FALLBACK_TRIAL_WORDS;
     demo = demoSentence(len);
     button = demoButton(len);
   }

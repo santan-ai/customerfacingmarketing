@@ -155,7 +155,7 @@ Do not use the short line “This service is not for CUI and is not FedRAMP auth
 | ~~Request a demo~~ | ~~`/contact?intent=demo`~~ | *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25: “Request a walkthrough”)* |
 | Request a walkthrough | `/contact?intent=walkthrough` | Default primary. Filled button on home, product, and security. |
 | Request a quote | `/contact?intent=quote` | Text link beside that button. Equal-weight button on ~~`/buying`~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* `/pricing`. |
-| Sign in | `{origin}/` | ~~**Hidden (Q1, 16 October 2026).** Beta has no live URL. Do not guess `app.santan.ai`. Revisit when a production host exists.~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* Quiet text link in the header and footer, only when `PUBLIC_SANTAN_APP_ORIGIN` is set. |
+| Sign in | ~~Application URL, when one exists~~ *(4 December 2026, KAN-285)* `{origin}/` | ~~**Hidden (Q1, 16 October 2026).** Beta has no live URL. Do not guess `app.santan.ai`. Revisit when a production host exists.~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* Quiet text link in the header and footer, only when `PUBLIC_SANTAN_APP_ORIGIN` is set. |
 | Start your 30-day Demo | `/pricing` | Header button, only when the origin is set. On the pricing card the button reads Chargebee's length (“Start your 14-day Demo”) and goes to `{origin}/signup.html`. |
 
 Do not use: Get started, Start free, Try Santan, Create account, Buy~~, See pricing (as if a price list)~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)*.

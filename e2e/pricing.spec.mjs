@@ -123,10 +123,10 @@ test("phones: no sideways scroll once prices load; the menu opens full width", a
     await page.setViewportSize({ width, height: 700 });
     await page.goto(`${BASE}/pricing`);
     const card = page.locator(".subscription-card");
-    await page.getByLabel("Light Scheduler seats").fill("3");
-    await page.getByLabel("Extra Viewer seats").fill("2");
+    await page.getByLabel("Light Scheduler seats").fill("1000");
+    await page.getByLabel("Extra Viewer seats").fill("1000");
     await page.getByLabel("Yearly").check();
-    await expect(card.locator("[data-card-total-amount]")).toContainText("a year");
+    await expect(card.locator("[data-card-total-amount]")).toContainText("$474,000.00 a year");
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow, `width ${width}`).toBeLessThanOrEqual(0);
     await page.locator(".nav-disclosure summary").click();
@@ -149,4 +149,45 @@ test("tablet widths use the menu; the desktop nav sits on one line from 64rem", 
   await page.goto(`${BASE}/`);
   const header = await page.locator(".site-header").boundingBox();
   expect(header.height).toBeLessThan(90);
+});
+
+test("the header's button on /pricing lands on the card, below the header; the menu closes", async ({ page }) => {
+  await stubApp(page);
+  for (const width of [375, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(`${BASE}/pricing`);
+    await expect(page.locator(".subscription-card [data-card-submit]")).toHaveText("Start your 14-day Demo");
+    if (width < 1024) await page.locator(".nav-disclosure summary").click();
+    await page.locator(width < 1024 ? ".nav-disclosure [data-header-demo]" : ".nav-desktop [data-header-demo]").click();
+    await expect(page.locator(".nav-disclosure")).not.toHaveAttribute("open", "");
+    await page.waitForTimeout(300);
+    const header = await page.locator(".site-header").boundingBox();
+    const heading = await page.locator("#subscription-heading").boundingBox();
+    expect(heading.y, `width ${width}`).toBeGreaterThanOrEqual(header.y + header.height);
+  }
+});
+
+test("a landscape phone reaches every item in the open menu", async ({ page }) => {
+  await stubApp(page);
+  await page.setViewportSize({ width: 740, height: 360 });
+  await page.goto(`${BASE}/`);
+  await page.locator(".nav-disclosure summary").click();
+  await page.locator(".nav-disclosure [data-header-demo]").click();
+  await expect(page).toHaveURL(`${BASE}/pricing`);
+});
+
+test("a choice in the address is applied at once and kept when the offer arrives", async ({ page }) => {
+  let release;
+  const gate = new Promise((r) => (release = r));
+  await stubApp(page);
+  await page.route(`${ORIGIN}/api/public/offer`, async (route) => {
+    await gate;
+    await route.fulfill({ status: 200, contentType: "application/json", body: offer, headers: { "access-control-allow-origin": new URL(BASE).origin } });
+  });
+  await page.goto(`${BASE}/pricing?seats=7&term=yearly`);
+  await expect(page.getByLabel("Light Scheduler seats")).toHaveValue("7");
+  await expect(page.getByLabel("Yearly")).toBeChecked();
+  release();
+  await expect(page.locator("[data-card-total-amount]")).toContainText("$2,688.00 a year");
+  await expect(page.getByLabel("Light Scheduler seats")).toHaveValue("7");
 });

@@ -15,6 +15,7 @@ import { test } from "node:test";
 
 import {
   cardModel,
+  choiceFromSearch,
   clampCount,
   isValidCount,
   localTrialWords,
@@ -69,6 +70,18 @@ test("clampCount and isValidCount", () => {
   assert.equal(isValidCount("1e2", 0, 1000), false);
 });
 
+test("choiceFromSearch: the product's rule for the address", () => {
+  assert.deepEqual(choiceFromSearch("?seats=7&viewers=2&term=yearly"), { seats: 7, viewers: 2, term: "yearly" });
+  assert.deepEqual(choiceFromSearch("?seats=0&viewers=1001&term=weekly"), {});
+  assert.deepEqual(choiceFromSearch("?seats=01000&viewers=1e3"), {});
+  assert.deepEqual(choiceFromSearch(""), {});
+  for (const q of ["?seats=7&viewers=2&term=yearly", "?seats=0&viewers=1001", "?seats=1000&viewers=0", "?seats=12345"]) {
+    const mine = choiceFromSearch(q);
+    const theirs = Object.fromEntries(Object.entries(api.choice(q)).filter(([, v]) => v !== undefined));
+    assert.deepEqual(mine, theirs, q);
+  }
+});
+
 test("signupUrl", () => {
   assert.equal(
     signupUrl("https://app.example.invalid", { seats: 3, viewers: 2, term: "yearly" }),
@@ -97,6 +110,10 @@ test("parseAppOrigin", () => {
     "https://app",
     "https://app.example.invalid.",
     "https://*.example.invalid",
+    "https://app.localhost",
+    "https://localhost.localdomain",
+    "https://app.local",
+    "https://foo.internal",
     'https://a"b.example.invalid',
     "app.example.invalid",
     "http://app.example.invalid",
