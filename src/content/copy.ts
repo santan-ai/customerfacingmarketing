@@ -5,23 +5,23 @@
  * Positioning options A and C–F stay in docs/content.md. Do not delete them.
  */
 
-export const productName = "Pima" as const;
+export const productName = "Santan" as const;
 export const companyName = "santan.ai" as const;
 
 export const cuiCanonical =
-  "Commercial Pima is not FedRAMP authorized and is not FedRAMP Moderate equivalent. It is not for Controlled Unclassified Information (CUI) or covered defense information. A defense contractor who puts CUI into this service can break their own contract. A path for CUI would be a later, separate deployment. That deployment is not for sale now." as const;
+  "Commercial Santan is not FedRAMP authorized and is not FedRAMP Moderate equivalent. It is not for Controlled Unclassified Information (CUI) or covered defense information. A defense contractor who puts CUI into this service can break their own contract. A path for CUI would be a later, separate deployment. That deployment is not for sale now." as const;
 
 export const cuiCheckbox =
-  "I understand that commercial Pima is not for Controlled Unclassified Information or covered defense information, and is not FedRAMP authorized." as const;
+  "I understand that commercial Santan is not for Controlled Unclassified Information or covered defense information, and is not FedRAMP authorized." as const;
 
 /**
  * Q6. Option B, split so the title is one sentence.
  * Current homepage headline. Not a decided slogan. Do not label it as the brand line.
  */
-export const homepageHeadline = "Pima is for the unclassified schedule." as const;
+export const homepageHeadline = "Santan is for the unclassified schedule." as const;
 
 export const homeLede =
-  "Pima is santan.ai’s project-controls platform. Light Scheduler is the first module for sale. You buy named seats; santan.ai quotes." as const;
+  "Santan is santan.ai’s project-controls platform. Light Scheduler is the first module for sale. You buy named seats; santan.ai quotes." as const;
 
 export const buyingOpen =
   "Named seats in Light Scheduler. santan.ai quotes." as const;
@@ -82,14 +82,14 @@ export const securityLede =
 export const fedrampShapeNote =
   "A FedRAMP deployment shape is designed and is not this service." as const;
 
-/** Q7 is unanswered. Do not add an authorization sentence, and do not transfer Google’s authorization onto Pima. */
+/** Q7 is unanswered. Do not add an authorization sentence, and do not transfer Google’s authorization onto Santan. */
 export const signInHow =
   "People sign in with email and a password, two-factor authentication, and roles. Sign-in happens in the product, not on this site." as const;
 
 export const signInFact = "Sign-in is Google Identity Platform." as const;
 
 export const signInGoogleCaveat =
-  "That is Google’s service. It does not authorize Pima." as const;
+  "That is Google’s service. It does not authorize Santan." as const;
 
 export const securityNotYet =
   "No SOC 2 report, no penetration-test letter, no VPAT, no standard security questionnaire pack. Buyers who need a questionnaire can use the contact page." as const;
@@ -135,36 +135,36 @@ export const primaryNav = [
 
 export const seo = {
   home: {
-    title: "Pima by santan.ai — the unclassified schedule",
+    title: "Santan by santan.ai — the unclassified schedule",
     description:
-      "Pima is for unclassified planning, internal projects, commercial work, and proposals before award. First release: Light Scheduler. Price and demo by request. Not for CUI. Not FedRAMP authorized.",
+      "Santan is for unclassified planning, internal projects, commercial work, and proposals before award. First release: Light Scheduler. Price and demo by request. Not for CUI. Not FedRAMP authorized.",
   },
   product: {
-    title: "Light Scheduler — Pima",
+    title: "Light Scheduler — Santan",
     description:
       "Plan unclassified work: grid, dates, Gantt, dependencies. Later modules are later. Not for CUI.",
   },
   buying: {
-    title: "How buying works — Pima",
+    title: "How buying works — Santan",
     description:
       "Named seats in Project Modules. No public price list. santan.ai quotes. No self-serve checkout.",
   },
   security: {
-    title: "Security — Pima",
+    title: "Security — Santan",
     description:
-      "Commercial Pima is not FedRAMP authorized and not for CUI. How data is kept apart, sign-in, and the Assistant.",
+      "Commercial Santan is not FedRAMP authorized and not for CUI. How data is kept apart, sign-in, and the Assistant.",
   },
   contact: {
-    title: "Request a demo or quote — Pima",
+    title: "Request a demo or quote — Santan",
     description:
       "Ask santan.ai for a demo or a quote. No public signup. This service is not for CUI.",
   },
   thanks: {
-    title: "Request received — Pima",
+    title: "Request received — Santan",
     description: thanksBody,
   },
   notFound: {
-    title: "Page not found — Pima",
+    title: "Page not found — Santan",
     description: "That address is not a page on this site.",
   },
 } as const;
@@ -309,7 +309,7 @@ export const includedWithLightScheduler = [
   },
   {
     name: "Calendars",
-    summary: "Working time. Pima does not fetch holidays from the web.",
+    summary: "Working time. Santan does not fetch holidays from the web.",
   },
   {
     name: "Admin Panels",
@@ -369,7 +369,7 @@ export const functions: readonly UnsoldItem[] = [
 ];
 
 export const assistantSummary =
-  "The Assistant proposes a change. The person keeps it or discards it. Pima is usable with AI switched off. Do not attach CUI to a prompt." as const;
+  "The Assistant proposes a change. The person keeps it or discards it. Santan is usable with AI switched off. Do not attach CUI to a prompt." as const;
 
 export const whoLead =
   "Defense contractors and commercial teams, on an ordinary cloud service:" as const;

@@ -1,5 +1,5 @@
 ---
-import { primaryNav, productName } from "../content/copy";
+import { primaryNav } from "../content/copy";
 
 const pathname = Astro.url.pathname;
 
@@ -21,7 +21,6 @@ function isCurrent(href: string): boolean {
       width="208"
       height="36"
     />
-    <span class="product-name">{productName}</span>
   </a>
   <nav class="nav-desktop" aria-label="Primary">
     <ul class="nav-list">

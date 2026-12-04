@@ -69,14 +69,6 @@ body {
   width: auto;
 }
 
-.product-name,
-.footer-product {
-  margin: 0;
-  font-size: 1.35rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-}
-
 .nav-desktop {
   display: none;
 }
