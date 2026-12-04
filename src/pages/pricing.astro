@@ -1,5 +1,13 @@
 ---
+/**
+ * Pricing (KAN-285). The one page for buying: the subscription card, then the
+ * invoice and purchase-order route, then what was the /buying page (Drew,
+ * 3–4 December 2026: “Merge into /pricing”; register 33 D191 row 25). /buying
+ * redirects here.
+ */
 import CtaRow from "../components/CtaRow.astro";
+import CuiNotice from "../components/CuiNotice.astro";
+import SubscriptionCard from "../components/SubscriptionCard.astro";
 import {
   accountShapeLead,
   accountShapes,
@@ -7,35 +15,50 @@ import {
   aiMetering,
   buyingLede,
   buyingOpen,
+  ctaQuote,
   enterpriseModulesNote,
   forSaleNowLead,
   functionsNote,
   laterModulesFollow,
   lightScheduler,
   paymentIntent,
+  pricing,
   seo,
   trialNote,
+  viewerSeatsNote,
   whatYouBuy,
 } from "../content/copy";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { appOrigin } from "../lib/app-origin";
 ---
 
-<BaseLayout title={seo.buying.title} description={seo.buying.description}>
+<BaseLayout title={seo.pricing.title} description={seo.pricing.description}>
   <section class="band band-dark">
     <div class="inner">
-      <h1>How buying works</h1>
+      <h1>{pricing.heading}</h1>
       <p class="lede">{buyingOpen}</p>
       <p class="lede">{buyingLede}</p>
-      <CtaRow emphasis="equal" />
     </div>
   </section>
 
   <div class="band">
     <div class="inner stack">
+      <CuiNotice />
+
+      <div>
+        <SubscriptionCard />
+        {!appOrigin && <CtaRow emphasis="equal" />}
+      </div>
+
+      <p class="invoice-note">
+        {pricing.invoice} <a href={ctaQuote.href}>{pricing.invoiceLink}</a>
+      </p>
+
       <div class="cell-grid">
         <section>
           <h2>What you buy</h2>
           <p>{whatYouBuy}</p>
+          <p>{viewerSeatsNote}</p>
         </section>
         <section>
           <h2>What you do not buy</h2>
@@ -43,11 +66,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <p>{functionsNote}</p>
         </section>
         <section>
-          <h2>How santan.ai intends to charge</h2>
+          <h2>How you pay</h2>
           <p>{paymentIntent}</p>
         </section>
         <section>
-          <h2>Trial</h2>
+          <h2>The Demo</h2>
           <p>{trialNote}</p>
         </section>
       </div>
@@ -87,5 +110,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
   li + li {
     margin-top: var(--space-sm);
+  }
+
+  .invoice-note {
+    font-weight: 600;
   }
 </style>

@@ -14,9 +14,9 @@ export default defineConfig({
     }),
   ],
   redirects: {
-    "/pricing": {
+    "/buying": {
       status: 301,
-      destination: "/buying",
+      destination: "/pricing",
     },
     "/demo": {
       status: 301,

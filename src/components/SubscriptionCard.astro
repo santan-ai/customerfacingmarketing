@@ -1,0 +1,263 @@
+---
+/**
+ * The subscription card (KAN-285; register 33 D191 rows 19, 20 and 25).
+ *
+ * Static HTML that works without JavaScript: a GET form to
+ * {origin}/signup.html with seats, viewers and term. It shows no amounts; the
+ * script (src/scripts/pricing-card.ts) adds them from the product's offer and
+ * arithmetic, and the Demo's length from Chargebee. Without an origin there
+ * is no form: the card says what is sold and that sign-up is not open yet.
+ */
+import { pricing } from "../content/copy";
+import { appOrigin } from "../lib/app-origin";
+import {
+  DEFAULT_CHOICE,
+  FALLBACK_MAX_SEATS,
+  FALLBACK_PER_SEAT,
+  pickNote,
+} from "../scripts/pricing-model";
+
+const d = DEFAULT_CHOICE;
+---
+
+<section
+  class="subscription-card"
+  aria-labelledby="subscription-heading"
+  data-origin={appOrigin ?? undefined}
+>
+  <h2 id="subscription-heading">{pricing.cardHeading}</h2>
+  <p>{pricing.cardIntro}</p>
+
+  <table class="subscription-lines">
+    <caption class="visually-hidden">{pricing.linesCaption}</caption>
+    <thead>
+      <tr>
+        {pricing.columns.map((c) => <th scope="col">{c}</th>)}
+      </tr>
+    </thead>
+    <tbody data-card-lines>
+      <tr data-line="light-scheduler">
+        <td><b>Light Scheduler</b></td>
+        <td>{d.seats} seat</td>
+        <td></td>
+      </tr>
+    </tbody>
+    <tfoot data-card-total hidden>
+      <tr>
+        <td>{pricing.total}</td>
+        <td></td>
+        <td data-card-total-amount></td>
+      </tr>
+    </tfoot>
+  </table>
+  <p class="subscription-quiet" data-card-prices>{pricing.pricesAfterSignup}</p>
+
+  {
+    appOrigin ? (
+      <form method="get" action={`${appOrigin}/signup.html`} data-card-form>
+        <div class="subscription-pick">
+          <div class="subscription-field">
+            <label for="card-seats">{pricing.seatsLabel}</label>
+            <input
+              id="card-seats"
+              name="seats"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              max={FALLBACK_MAX_SEATS}
+              step="1"
+              value={d.seats}
+              required
+              aria-describedby="card-pick-note card-error"
+            />
+          </div>
+          <div class="subscription-field">
+            <label for="card-viewers">{pricing.viewersLabel}</label>
+            <input
+              id="card-viewers"
+              name="viewers"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              max={FALLBACK_MAX_SEATS}
+              step="1"
+              value={d.viewers}
+              required
+              aria-describedby="card-pick-note card-error"
+            />
+          </div>
+        </div>
+        <p class="subscription-quiet" id="card-pick-note" data-card-pick-note>
+          {pickNote(FALLBACK_PER_SEAT)}
+        </p>
+        <fieldset class="subscription-term">
+          <legend>{pricing.termLegend}</legend>
+          <label>
+            <input type="radio" name="term" value="monthly" checked={d.term === "monthly"} />
+            {pricing.monthly}
+          </label>
+          <label>
+            <input type="radio" name="term" value="yearly" checked={d.term === "yearly"} />
+            {pricing.yearly}
+            <span class="subscription-saving" data-card-saving></span>
+          </label>
+        </fieldset>
+        <p data-card-demo>{pricing.demo}</p>
+        <p>{pricing.nextStep}</p>
+        <p class="subscription-error" id="card-error" data-card-error hidden></p>
+        <p class="subscription-closed" data-card-closed hidden>{pricing.signupClosed}</p>
+        <button type="submit" class="cta cta-primary" data-card-submit>
+          {pricing.button}
+        </button>
+        <p class="visually-hidden" role="status" data-card-status></p>
+        <p class="subscription-quiet" data-card-test hidden>{pricing.testSite}</p>
+      </form>
+    ) : (
+      <div>
+        <p class="subscription-quiet">{pickNote(FALLBACK_PER_SEAT)}</p>
+        <p>{pricing.demo}</p>
+        <p>{pricing.nextStep}</p>
+        <p class="subscription-closed">{pricing.signupClosed}</p>
+      </div>
+    )
+  }
+</section>
+
+<script>
+  import { start } from "../scripts/pricing-card";
+
+  start();
+</script>
+
+<style is:global>
+  .subscription-card {
+    max-width: 44rem;
+    padding: 1.5rem;
+    border: 1px solid var(--color-dark-blue);
+    background: var(--color-white);
+  }
+
+  .subscription-card h2 {
+    margin-top: 0;
+  }
+
+  .subscription-card table {
+    width: 100%;
+    margin: 0 0 0.75rem;
+    border-collapse: collapse;
+  }
+
+  .subscription-card th,
+  .subscription-card td {
+    padding: 0.5rem 0.5rem 0.5rem 0;
+    border-bottom: 1px solid var(--color-white-smoke);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .subscription-card th:last-child,
+  .subscription-card td:last-child {
+    padding-right: 0;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .subscription-card tfoot td {
+    border-bottom: 0;
+    font-weight: 600;
+  }
+
+  .subscription-card .subscription-desc,
+  .subscription-card .subscription-quiet,
+  .subscription-card .subscription-tax {
+    font-size: 0.95rem;
+  }
+
+  .subscription-card .subscription-tax {
+    display: block;
+    font-weight: 400;
+  }
+
+  .subscription-card form {
+    margin: 0;
+  }
+
+  .subscription-pick {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .subscription-field label {
+    display: block;
+    margin: 0 0 0.35rem;
+    font-weight: 600;
+  }
+
+  .subscription-field input {
+    display: block;
+    width: 100%;
+    max-width: 10rem;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--color-dark-blue);
+    border-radius: 0;
+    background: var(--color-white);
+    color: var(--color-dark-blue);
+    font: inherit;
+  }
+
+  .subscription-field input[aria-invalid="true"] {
+    border-width: 3px;
+  }
+
+  .subscription-term {
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+  }
+
+  .subscription-term legend {
+    padding: 0;
+    font-weight: 600;
+  }
+
+  .subscription-term label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+  }
+
+  .subscription-term input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    accent-color: var(--color-dark-blue);
+  }
+
+  .subscription-error,
+  .subscription-closed {
+    font-weight: 600;
+  }
+
+  .subscription-card button.cta {
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .subscription-card button.cta:disabled {
+    background: var(--color-white-smoke);
+    color: var(--color-dark-blue);
+    cursor: not-allowed;
+  }
+
+  @media (min-width: 48rem) {
+    .subscription-pick {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
