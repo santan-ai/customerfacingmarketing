@@ -129,6 +129,24 @@ test("phones: no sideways scroll once prices load; the menu opens full width", a
     await expect(card.locator("[data-card-total-amount]")).toContainText("$474,000.00 a year");
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow, `width ${width}`).toBeLessThanOrEqual(0);
+    // No word and no amount broken inside: every word of every cell is on one line.
+    const broken = await page.evaluate(() => {
+      const out = [];
+      for (const td of document.querySelectorAll(".subscription-card td")) {
+        const walker = document.createTreeWalker(td, NodeFilter.SHOW_TEXT);
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+          const re = /\S+/g;
+          for (let m = re.exec(n.data); m; m = re.exec(n.data)) {
+            const r = document.createRange();
+            r.setStart(n, m.index);
+            r.setEnd(n, m.index + m[0].length);
+            if (r.getClientRects().length > 1) out.push(m[0]);
+          }
+        }
+      }
+      return out;
+    });
+    expect(broken, `width ${width}`).toEqual([]);
     await page.locator(".nav-disclosure summary").click();
     const nav = page.locator(".nav-disclosure nav");
     const box = await nav.boundingBox();

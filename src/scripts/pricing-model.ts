@@ -166,18 +166,15 @@ export function signupUrl(
  * a choice in the address does not wait on, or depend on, the product's file.
  */
 export function choiceFromSearch(search: string): Chosen {
-  const q = new URLSearchParams(search);
   const out: Chosen = {};
-  const n = (k: string, min: number): number | undefined => {
-    const v = q.get(k);
-    return v !== null && /^\d{1,4}$/.test(v) && +v >= min && +v <= FALLBACK_MAX_SEATS ? +v : undefined;
-  };
-  const seats = n("seats", 1);
-  const viewers = n("viewers", 0);
-  const term = asTerm(q.get("term"));
-  if (seats !== undefined) out.seats = seats;
-  if (viewers !== undefined) out.viewers = viewers;
-  if (term) out.term = term;
+  const count = (v: string, min: number): number | undefined =>
+    /^\d{1,4}$/.test(v) && +v >= min && +v <= FALLBACK_MAX_SEATS ? +v : undefined;
+  // Every pair in order, the last valid value winning, as choice() does.
+  for (const [k, v] of new URLSearchParams(search)) {
+    if (k === "seats" && count(v, 1) !== undefined) out.seats = count(v, 1);
+    if (k === "viewers" && count(v, 0) !== undefined) out.viewers = count(v, 0);
+    if (k === "term" && asTerm(v)) out.term = asTerm(v) as TermName;
+  }
   return out;
 }
 

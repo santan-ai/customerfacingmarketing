@@ -11,7 +11,7 @@
  * visitor's own machine would run whatever listens there. For the same
  * reason a built site refuses the names that resolve to the visitor's own
  * machine or a private network (*.localhost, *.local, *.internal,
- * *.localdomain, localhost.*).
+ * *.localdomain, *.home.arpa). The list is best-effort, not complete.
  * Anything else throws, so a build with a bad value fails instead of
  * shipping links that go nowhere. The value is set at deploy, not written
  * into this repository's code.
@@ -20,7 +20,7 @@ const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
 const DNS_NAME = /^(?!-)[a-z0-9-]{1,63}(?<!-)(\.(?!-)[a-z0-9-]{1,63}(?<!-))+$/;
 const IPV4ISH = /^[0-9.]+$/;
-const PRIVATE_NAME = /(^|\.)(localhost|local|internal|localdomain)$|^localhost\./;
+const PRIVATE_NAME = /(^|\.)(localhost|local|internal|localdomain|home\.arpa)$/;
 
 export function parseAppOrigin(
   raw: string | undefined | null,

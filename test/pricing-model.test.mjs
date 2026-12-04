@@ -75,7 +75,16 @@ test("choiceFromSearch: the product's rule for the address", () => {
   assert.deepEqual(choiceFromSearch("?seats=0&viewers=1001&term=weekly"), {});
   assert.deepEqual(choiceFromSearch("?seats=01000&viewers=1e3"), {});
   assert.deepEqual(choiceFromSearch(""), {});
-  for (const q of ["?seats=7&viewers=2&term=yearly", "?seats=0&viewers=1001", "?seats=1000&viewers=0", "?seats=12345"]) {
+  for (const q of [
+    "?seats=7&viewers=2&term=yearly",
+    "?seats=0&viewers=1001",
+    "?seats=1000&viewers=0",
+    "?seats=12345",
+    "?seats=5&seats=7",
+    "?seats=x&seats=7",
+    "?seats=7&seats=x",
+    "?term=weekly&term=yearly",
+  ]) {
     const mine = choiceFromSearch(q);
     const theirs = Object.fromEntries(Object.entries(api.choice(q)).filter(([, v]) => v !== undefined));
     assert.deepEqual(mine, theirs, q);
@@ -100,6 +109,8 @@ test("parseAppOrigin", () => {
   assert.equal(parseAppOrigin("https://app.example.invalid"), "https://app.example.invalid");
   assert.equal(parseAppOrigin("https://app.example.invalid/"), "https://app.example.invalid");
   assert.equal(parseAppOrigin("HTTPS://App.Example.Invalid:443"), "https://app.example.invalid");
+  assert.equal(parseAppOrigin("https://localhost.example.invalid"), "https://localhost.example.invalid");
+  assert.equal(parseAppOrigin("https://pima-api-993730841831.us-central1.run.app"), "https://pima-api-993730841831.us-central1.run.app");
   assert.equal(parseAppOrigin("http://localhost:8080", { allowLocal: true }), "http://localhost:8080");
   for (const bad of [
     "http://localhost:8080",
@@ -114,6 +125,7 @@ test("parseAppOrigin", () => {
     "https://localhost.localdomain",
     "https://app.local",
     "https://foo.internal",
+    "https://router.home.arpa",
     'https://a"b.example.invalid',
     "app.example.invalid",
     "http://app.example.invalid",
