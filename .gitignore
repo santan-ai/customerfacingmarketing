@@ -3,3 +3,7 @@ dist/
 .astro/
 .env
 .env.*
+
+# Playwright (e2e/, optional)
+test-results/
+playwright-report/

@@ -1,21 +1,21 @@
 ---
-import { ctaDemo, ctaQuote } from "../content/copy";
+import { ctaQuote, ctaWalkthrough } from "../content/copy";
 
 interface Props {
-  demo?: boolean;
+  walkthrough?: boolean;
   quote?: boolean;
-  /** Home and product: filled demo, quote as a text link. Buying: both buttons equal. */
-  emphasis?: "demo" | "equal";
+  /** Home and product: filled walkthrough, quote as a text link. Pricing: both buttons equal. */
+  emphasis?: "walkthrough" | "equal";
 }
 
-const { demo = true, quote = true, emphasis = "demo" } = Astro.props;
+const { walkthrough = true, quote = true, emphasis = "walkthrough" } = Astro.props;
 ---
 
 <div class="cta-row">
   {
-    demo && (
-      <a class:list={["cta", emphasis === "demo" && "cta-primary"]} href={ctaDemo.href}>
-        {ctaDemo.label}
+    walkthrough && (
+      <a class:list={["cta", emphasis === "walkthrough" && "cta-primary"]} href={ctaWalkthrough.href}>
+        {ctaWalkthrough.label}
       </a>
     )
   }
@@ -27,7 +27,7 @@ const { demo = true, quote = true, emphasis = "demo" } = Astro.props;
     )
   }
   {
-    quote && emphasis === "demo" && (
+    quote && emphasis === "walkthrough" && (
       <a class="cta-quiet" href={ctaQuote.href}>
         {ctaQuote.label}
       </a>
