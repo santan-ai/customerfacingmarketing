@@ -111,6 +111,22 @@ body {
   padding: 0.35rem 0.7rem;
 }
 
+.nav-signin a {
+  font-weight: 400;
+}
+
+.nav-list a.nav-cta {
+  padding: 0.35rem 0.7rem;
+  background: var(--color-dark-blue);
+  color: var(--color-white);
+  text-decoration: none;
+}
+
+.nav-list a.nav-cta:hover {
+  background: var(--color-white);
+  color: var(--color-dark-blue);
+}
+
 main {
   flex: 1 0 auto;
   width: 100%;

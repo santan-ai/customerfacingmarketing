@@ -130,7 +130,21 @@ export const ctaQuote = {
   href: "/contact?intent=quote",
 } as const;
 
-/** Sign in is omitted. Q1: Beta has no live URL. */
+/**
+ * Sign in and the header's Demo button (Drew, 3–4 December 2026: “Pricing +
+ * Sign in + CTA”; D191 row 25). Shown only when PUBLIC_SANTAN_APP_ORIGIN is
+ * set. The button goes to /pricing, so the visitor picks seats first; the
+ * pricing card's own button goes to sign-up. Static: the length is not read
+ * from Chargebee here (the card reads it).
+ */
+export const signInLabel = "Sign in" as const;
+
+export const headerDemo = {
+  label: "Start your 30-day Demo",
+  href: "/pricing",
+} as const;
+
+/** The header and footer nav. Sign in is added after it when PUBLIC_SANTAN_APP_ORIGIN is set (KAN-285); it was omitted while the product had no live URL (Q1). */
 export const primaryNav = [
   { label: "Product", href: "/product" },
   { label: "Buying", href: "/buying" },

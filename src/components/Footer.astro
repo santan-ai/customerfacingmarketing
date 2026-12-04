@@ -1,5 +1,6 @@
 ---
-import { copyrightLine, primaryNav } from "../content/copy";
+import { copyrightLine, primaryNav, signInLabel } from "../content/copy";
+import { appOrigin } from "../lib/app-origin";
 ---
 
 <footer class="site-footer">
@@ -22,6 +23,13 @@ import { copyrightLine, primaryNav } from "../content/copy";
               <a href={item.href}>{item.label}</a>
             </li>
           ))
+        }
+        {
+          appOrigin && (
+            <li>
+              <a href={`${appOrigin}/`}>{signInLabel}</a>
+            </li>
+          )
         }
       </ul>
     </nav>

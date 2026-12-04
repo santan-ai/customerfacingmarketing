@@ -1,5 +1,6 @@
 ---
-import { primaryNav } from "../content/copy";
+import { headerDemo, primaryNav, signInLabel } from "../content/copy";
+import { appOrigin } from "../lib/app-origin";
 
 const pathname = Astro.url.pathname;
 
@@ -37,6 +38,22 @@ function isCurrent(href: string): boolean {
           </li>
         ))
       }
+      {
+        appOrigin && (
+          <li class="nav-signin">
+            <a href={`${appOrigin}/`}>{signInLabel}</a>
+          </li>
+        )
+      }
+      {
+        appOrigin && (
+          <li class="nav-demo">
+            <a class="cta cta-primary nav-cta" href={headerDemo.href}>
+              {headerDemo.label}
+            </a>
+          </li>
+        )
+      }
     </ul>
   </nav>
   <details class="nav-disclosure">
@@ -55,6 +72,22 @@ function isCurrent(href: string): boolean {
               </a>
             </li>
           ))
+        }
+        {
+          appOrigin && (
+            <li class="nav-signin">
+              <a href={`${appOrigin}/`}>{signInLabel}</a>
+            </li>
+          )
+        }
+        {
+          appOrigin && (
+            <li class="nav-demo">
+              <a class="cta cta-primary nav-cta" href={headerDemo.href}>
+                {headerDemo.label}
+              </a>
+            </li>
+          )
         }
       </ul>
     </nav>
