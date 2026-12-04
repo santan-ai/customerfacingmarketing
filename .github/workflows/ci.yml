@@ -52,10 +52,13 @@ jobs:
           grep -q 'name="viewers"' dist/pricing/index.html
           grep -q 'name="term"' dist/pricing/index.html
           ! grep -rqiE 'free trial|\$[0-9]' --include='*.html' dist || exit 1
+          ! grep -rqi 'Request a demo' --include='*.html' dist || exit 1
 
       - name: A build with an invalid origin fails
         run: |
-          if PUBLIC_SANTAN_APP_ORIGIN=http://app.example.invalid/path npm run build; then
-            echo "The build accepted an invalid PUBLIC_SANTAN_APP_ORIGIN." >&2
-            exit 1
-          fi
+          for bad in http://app.example.invalid https://app.example.invalid/path; do
+            if PUBLIC_SANTAN_APP_ORIGIN="$bad" npm run build; then
+              echo "The build accepted an invalid PUBLIC_SANTAN_APP_ORIGIN: $bad" >&2
+              exit 1
+            fi
+          done
