@@ -75,8 +75,8 @@
      Light Scheduler at its seats, Viewer only when some are bought. */
   function lines(T, P) {
     var out = [];
-    T.lines.forEach(function (l) { if (l.kind === 'plan') out.push(l); });
-    var U = T.units || {};
+    ((T && T.lines) || []).forEach(function (l) { if (l.kind === 'plan') out.push(l); });
+    var U = (T && T.units) || {};
     [['light-scheduler', P.seats], ['viewer', P.viewers]].forEach(function (k) {
       var u = U[k[0]];
       if (!u || (k[0] === 'viewer' && !k[1])) return;
@@ -123,8 +123,11 @@
      "1-month", "1-year". Chargebee's own length (Drew, 3 December 2026:
      "Use Chargebee's length"); empty when there is none. */
   function trialWords(trial) {
-    if (!trial || trial.period === null || trial.period === undefined) return '';
-    return trial.period + '-' + (trial.unit === 'day' ? 'day' : trial.unit === 'month' ? 'month' : 'year');
+    /* A unit it does not know, or a length that is not a whole number, is
+       left unsaid rather than misnamed (the review of PR #39). */
+    var units = { day: 'day', month: 'month', year: 'year' };
+    if (!trial || !Number.isInteger(trial.period) || trial.period < 1 || !units[trial.unit]) return '';
+    return trial.period + '-' + units[trial.unit];
   }
 
   return { MAX_SEATS: MAX_SEATS, money: money, pick: pick, lines: lines, saving: saving, choice: choice, trialWords: trialWords };

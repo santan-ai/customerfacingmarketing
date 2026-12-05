@@ -26,8 +26,8 @@ import {
 } from "../src/scripts/pricing-model.ts";
 import { parseAppOrigin } from "../src/lib/parse-app-origin.ts";
 
-const BILLING_OFFER_COMMIT = "d6c12f2edd7b0d9e5704c44f2c2b812442d19f55";
-const BILLING_OFFER_SHA256 = "e80cfee7f7bfd36db9ad14503f8093f3f9abd74e383d0c613f0bc029367c16ea";
+const BILLING_OFFER_COMMIT = "628fd80c51f08080677d98a8d183fb06a0f77dee";
+const BILLING_OFFER_SHA256 = "dafcc911bb84856dddcca666cf977a09f15ffc913ba3e02a64ebc41a07947e17";
 const billingOfferPath = new URL("./fixtures/billing-offer.cjs", import.meta.url);
 globalThis.SantanOffer = createRequire(import.meta.url)("./fixtures/billing-offer.cjs");
 const api = resolveArithmetic(globalThis);
