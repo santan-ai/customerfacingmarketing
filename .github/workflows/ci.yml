@@ -39,6 +39,9 @@ jobs:
           grep -q 'Sign-up is not open yet.' dist/pricing/index.html
           grep -q 'Request a quote' dist/pricing/index.html
           grep -q 'url=/pricing' dist/buying/index.html
+          grep -q 'href="mailto:info@santan.ai"' dist/contact/index.html
+          ! grep -q 'not open yet' dist/contact/index.html || exit 1
+          cmp public/.well-known/security.txt dist/.well-known/security.txt
           ! grep -rqiE 'free trial|\$[0-9]' --include='*.html' dist || exit 1
           ! grep -rqi 'Request a demo' --include='*.html' dist || exit 1
 

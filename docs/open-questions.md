@@ -10,8 +10,8 @@ Owner on every row is santan.ai unless noted. Update this file when a decision l
 
 | ID | Question | Why it matters | Placeholder if unanswered |
 | --- | --- | --- | --- |
-| Q2 | Which inbox receives demo and quote requests? | Form delivery. C5 support address does not exist yet | Block form go-live; page can still explain “email us” only if Q3 is answered |
-| Q3 | What public email, if any, is printed on the site? | Contact path without inventing a support SLA | Omit a printed address; form-only |
+| Q2 | Which inbox receives demo and quote requests? | Form delivery. C5 support address does not exist yet | ~~Block form go-live; page can still explain “email us” only if Q3 is answered~~ *(28 December 2026, KAN-346: Drew, “use info@santan.ai”; document 58 Q21, contact by an email link at launch)* **Not a launch blocker:** the form stays off at launch, and requests come by email |
+| Q3 | What public email, if any, is printed on the site? | Contact path without inventing a support SLA | ~~Omit a printed address; form-only~~ *(28 December 2026, KAN-346: Drew, “use info@santan.ai”; document 58 Q21, contact by an email link at launch)* **Resolved:** info@santan.ai |
 | Q4 | Confirm `santan.ai` apex as canonical marketing host, and `www` behavior | DNS, canonical tags, certificates | Assume apex canonical, `www` → apex, until told otherwise |
 
 ## Should answer before quoting on the page

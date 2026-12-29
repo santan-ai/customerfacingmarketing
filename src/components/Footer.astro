@@ -1,5 +1,5 @@
 ---
-import { copyrightLine, primaryNav, signInLabel } from "../content/copy";
+import { contactEmail, copyrightLine, primaryNav, signInLabel } from "../content/copy";
 import { appOrigin } from "../lib/app-origin";
 ---
 
@@ -31,6 +31,9 @@ import { appOrigin } from "../lib/app-origin";
             </li>
           )
         }
+        <li>
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+        </li>
       </ul>
     </nav>
     <p class="copyright">{copyrightLine}</p>

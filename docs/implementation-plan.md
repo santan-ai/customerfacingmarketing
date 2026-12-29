@@ -121,7 +121,7 @@ Environment (public where needed, secret for the mailer):
 | `PUBLIC_SANTAN_APP_ORIGIN` | yes | The Santan application's origin. Unset: no Sign in, no sign-up. Set: Sign in, the header's Demo button, the pricing card's form and amounts. Invalid: the build fails (`src/lib/parse-app-origin.ts`) |
 | `PUBLIC_TERMS_URL` | yes | Footer. Empty ⇒ omit |
 | `PUBLIC_PRIVACY_URL` | yes | Footer. Empty ⇒ omit |
-| `PUBLIC_CONTACT_EMAIL` | yes | Printed fallback. Empty ⇒ omit |
+| ~~`PUBLIC_CONTACT_EMAIL`~~ | ~~yes~~ | ~~Printed fallback. Empty ⇒ omit~~ *(28 December 2026, KAN-346: Drew, “use info@santan.ai”; document 58 Q21, contact by an email link at launch)* The address is `contactEmail` in `src/content/copy.ts` |
 | `CONTACT_INBOX` | secret | Form destination (Q2) |
 | `MAIL_PROVIDER_KEY` | secret | Only if using a transactional mailer |
 
@@ -148,7 +148,7 @@ Source: [`brand/README.md`](../brand/README.md). Replaceable when a finished kit
 6. Thanks page: `noindex`, canonical CUI text, no “account created”, no SLA, “santan.ai will reply” (Q5)
 7. Failure: stay on `/contact` with a generic error, still no SLA
 
-Until Q2 exists, ship the pages with the form **disabled** and a line that contact is not open yet — or hold the production domain. Do not POST into a black hole.
+~~Until Q2 exists, ship the pages with the form **disabled** and a line that contact is not open yet — or hold the production domain.~~ *(28 December 2026, KAN-346: Drew, “use info@santan.ai”; document 58 Q21, contact by an email link at launch)* The form stays off at launch, and `/contact` gives info@santan.ai. Do not POST into a black hole.
 
 Mailer options, in order:
 

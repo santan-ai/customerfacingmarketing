@@ -53,7 +53,7 @@ Do not put a short CUI banner in the header or footer. Do not print “This serv
 - Product, ~~Buying~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* Pricing, Security, Contact
 - ~~No Sign in (Q1)~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* Sign in, when the origin is set
 - Terms, Privacy (if Q8 / Q9)
-- Email (if Q3)
+- Email ~~(if Q3)~~ *(28 December 2026, KAN-346: Drew, “use info@santan.ai”; document 58 Q21, contact by an email link at launch)*: info@santan.ai
 - © santan.ai
 
 ## Page intents and primary actions
@@ -104,7 +104,7 @@ Do not create `/blog`, `/careers`, `/customers`, `/legal`, `/terms`, `/privacy`,
 - `sitemap.xml` of the five indexable URLs
 - `robots.txt` allow all except thanks if you prefer; thanks with `noindex` is enough
 - Open Graph on each indexable page from [content.md](content.md) titles/descriptions
-- Do not publish a marketing `security.txt` pretending to be the product’s (S4 is a product task)
+- ~~Do not publish a marketing `security.txt` pretending to be the product’s (S4 is a product task)~~ *(28 December 2026, KAN-347: superseded by document 58 Q22, answered 28 October 2026)* `/.well-known/security.txt` is served for this origin, with the product’s contact
 
 ## Accessibility and reading order
 

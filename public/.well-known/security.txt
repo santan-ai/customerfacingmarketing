@@ -1,0 +1,6 @@
+# santan.ai's website. To report a security problem with this site or with
+# Santan, write to the address below with "Security" in the subject.
+Contact: mailto:info@santan.ai
+Expires: 2027-04-30T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://santan.ai/.well-known/security.txt

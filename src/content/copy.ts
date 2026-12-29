@@ -134,10 +134,29 @@ export const securityNotYet =
 export const contactIntro =
   "Tell santan.ai whether you want a walkthrough, a quote, or both." as const;
 
-/** Q2 is unanswered. Do not POST the form until an inbox exists. */
-export const contactFormOpen = false as const;
+/**
+ * Q3 (Drew, 28 December 2026: “use info@santan.ai”; KAN-346). At launch,
+ * contact is an email link and the site collects nothing (document 58 Q21).
+ * public/.well-known/security.txt names the same address.
+ */
+export const contactEmail = "info@santan.ai" as const;
 
-export const contactFormClosed = "The request form is not open yet." as const;
+export const contactEmailLead = "Email santan.ai at" as const;
+
+/** The subject is filled in; the visitor writes the rest in their own mail. */
+export const contactEmailLinks = [
+  {
+    label: "Email for a walkthrough",
+    href: `mailto:${contactEmail}?subject=Walkthrough%20request`,
+  },
+  {
+    label: "Email for a quote",
+    href: `mailto:${contactEmail}?subject=Quote%20request`,
+  },
+] as const;
+
+/** The form stays off: there is nothing to receive it. Do not POST it until there is. */
+export const contactFormOpen = false as const;
 
 export const thanksBody =
   "Thank you. santan.ai has the request. If you asked for a walkthrough or a quote, santan.ai will reply. This site cannot create an account or take payment." as const;

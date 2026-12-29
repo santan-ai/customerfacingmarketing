@@ -192,7 +192,7 @@ Document 54, section 7. Say them as facts. Do not turn them into a certification
 
 A security overview page is wanted (document 54, S1). A standard questionnaire answer set does not exist yet.
 
-**Do not invent:** SOC 2, a penetration test, a VPAT. Those are later (S3 is Gate 2–3; VPAT is Gate 2). `security.txt` is a **product** task (S4), not marketing copy.
+**Do not invent:** SOC 2, a penetration test, a VPAT. Those are later (S3 is Gate 2–3; VPAT is Gate 2). ~~`security.txt` is a **product** task (S4), not marketing copy.~~ *(28 December 2026, KAN-347: superseded by document 58 Q22, answered 28 October 2026)* This site serves its own `security.txt`, with the product’s contact.
 
 ## 11. Legal
 

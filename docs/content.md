@@ -176,7 +176,7 @@ Do not use: Get started, Start free, Try Santan, Create account, Buy~~, See pric
 ~~- Product name **Pima** typeset nearby; there is no Pima logo yet~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25: “Drop typeset name”)*
 - Nav repeated
 - Terms / Privacy: only when Q8 / Q9 exist
-- Optional printed email: only when Q3 exists
+- ~~Optional printed email: only when Q3 exists~~ *(28 December 2026, KAN-346: Drew, “use info@santan.ai”; document 58 Q21, contact by an email link at launch)* Printed email: info@santan.ai
 - Copyright: © santan.ai. No trademark claim on Santan
 
 ## Page copy
@@ -315,7 +315,7 @@ Do not print that the Beta is joint tenancy, multiple logins, one santan.ai acco
 
 **Not yet.** No SOC 2 report, no penetration-test letter, no VPAT, no standard security questionnaire pack. Buyers who need a questionnaire can use `/contact`. Do not pretend S3 or the VPAT are done.
 
-**security.txt.** Product task S4. Do not publish a marketing `security.txt` as if it were the product’s.
+**security.txt.** ~~Product task S4. Do not publish a marketing `security.txt` as if it were the product’s.~~ *(28 December 2026, KAN-347: superseded by document 58 Q22, answered 28 October 2026)* The site serves its own `/.well-known/security.txt`, with the same contact as the product’s (register 33 D126).
 
 ### Contact `/contact`
 
@@ -323,7 +323,7 @@ Do not print that the Beta is joint tenancy, multiple logins, one santan.ai acco
 
 **Intro.** Tell santan.ai whether you want a ~~demo~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* walkthrough, a quote, or both. Do not stack “no public signup, no checkout, no sign-in URL, Beta” on this page. Those facts live on Buying and `/security`.
 
-**While Q2 is unanswered.** The page states that the request form is not open yet. It does not show a disabled copy of the form. Do not invent an inbox.
+**While ~~Q2 is unanswered~~ the form is off.** ~~The page states that the request form is not open yet.~~ *(28 December 2026, KAN-346: Drew, “use info@santan.ai”; document 58 Q21, contact by an email link at launch)* The page gives info@santan.ai, an email link for a walkthrough and one for a quote, and the full CUI notice, because an email has no confirmation page to carry it. It does not show a disabled copy of the form. ~~Do not invent an inbox.~~
 
 **CUI.** No short banner on the form page. **Full canonical notice on the confirmation page** (required).
 
