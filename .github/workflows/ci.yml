@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,5 +26,49 @@ jobs:
       - name: Check
         run: npm run check
 
-      - name: Build
-        run: npm run build
+      - name: Test
+        run: npm test
+
+      # KAN-285: PUBLIC_SANTAN_APP_ORIGIN unset -- no Sign in, no sign-up form.
+      - name: Build without the application's origin
+        run: |
+          npm run build
+          ! grep -q 'Sign in' dist/index.html || exit 1
+          ! grep -q '<form' dist/pricing/index.html || exit 1
+          ! grep -q 'data-origin' dist/pricing/index.html || exit 1
+          grep -q 'Sign-up is not open yet.' dist/pricing/index.html
+          grep -q 'Request a quote' dist/pricing/index.html
+          grep -q 'url=/pricing' dist/buying/index.html
+          ! grep -rqiE 'free trial|\$[0-9]' --include='*.html' dist || exit 1
+          ! grep -rqi 'Request a demo' --include='*.html' dist || exit 1
+
+      # KAN-285: set -- Sign in, the header's Demo button and the card's form.
+      - name: Build with the application's origin
+        env:
+          PUBLIC_SANTAN_APP_ORIGIN: https://app.example.invalid
+        run: |
+          npm run build
+          grep -q 'href="https://app.example.invalid/"' dist/index.html
+          grep -q 'Start your 30-day Demo' dist/index.html
+          grep -q 'action="https://app.example.invalid/signup.html"' dist/pricing/index.html
+          grep -q 'name="seats"' dist/pricing/index.html
+          grep -q 'name="viewers"' dist/pricing/index.html
+          grep -q 'name="term"' dist/pricing/index.html
+          ! grep -rqiE 'free trial|\$[0-9]' --include='*.html' dist || exit 1
+          ! grep -rqi 'Request a demo' --include='*.html' dist || exit 1
+
+      # Each must fail, and fail on the origin rule (not on something else).
+      - name: A build with an invalid origin fails
+        run: |
+          for bad in http://app.example.invalid https://app.example.invalid/path http://localhost:8080 https://127.0.0.1 https://app.localhost; do
+            log="$RUNNER_TEMP/build.log"
+            if PUBLIC_SANTAN_APP_ORIGIN="$bad" npm run build > "$log" 2>&1; then
+              echo "The build accepted an invalid PUBLIC_SANTAN_APP_ORIGIN: $bad" >&2
+              exit 1
+            fi
+            if ! grep -q 'PUBLIC_SANTAN_APP_ORIGIN must' "$log"; then
+              cat "$log" >&2
+              echo "The build with $bad failed, but not on the origin rule" >&2
+              exit 1
+            fi
+          done

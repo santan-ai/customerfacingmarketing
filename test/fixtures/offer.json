@@ -1,0 +1,41 @@
+{
+  "currency": "USD",
+  "pricesKnown": true,
+  "returning": false,
+  "demoUnknown": false,
+  "testSite": true,
+  "perSeat": 3,
+  "maxSeats": 1000,
+  "defaults": { "seats": 1, "viewers": 0, "term": "monthly" },
+  "pricesAt": "2026-12-04T08:00:00.000Z",
+  "signupOpen": true,
+  "terms": {
+    "monthly": {
+      "lines": [
+        { "kind": "plan", "name": "Santan", "description": null, "quantity": null, "unit": 0, "amount": 0 },
+        { "kind": "light-scheduler", "name": "Light Scheduler", "description": "A full seat in Light Scheduler.", "quantity": 1, "unit": 4000, "amount": 4000 }
+      ],
+      "units": {
+        "light-scheduler": { "name": "Light Scheduler", "description": "A full seat in Light Scheduler.", "unit": 4000 },
+        "viewer": { "name": "Viewer seat", "description": "Reads, arranges its own view and prints.", "unit": 1000 }
+      },
+      "total": 4000,
+      "period": { "period": 1, "unit": "month" },
+      "trial": { "period": 14, "unit": "day", "ends": "2026-12-18T08:00:00.000Z" }
+    },
+    "yearly": {
+      "lines": [
+        { "kind": "plan", "name": "Santan", "description": null, "quantity": null, "unit": 0, "amount": 0 },
+        { "kind": "light-scheduler", "name": "Light Scheduler", "description": "A full seat in Light Scheduler.", "quantity": 1, "unit": 38400, "amount": 38400 }
+      ],
+      "units": {
+        "light-scheduler": { "name": "Light Scheduler", "description": "A full seat in Light Scheduler.", "unit": 38400 },
+        "viewer": { "name": "Viewer seat", "description": "Reads, arranges its own view and prints.", "unit": 9000 }
+      },
+      "total": 38400,
+      "period": { "period": 1, "unit": "year" },
+      "trial": { "period": 14, "unit": "day", "ends": "2026-12-18T08:00:00.000Z" }
+    }
+  },
+  "saving": { "amount": 9600, "pct": 20 }
+}

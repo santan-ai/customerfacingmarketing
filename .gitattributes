@@ -1,0 +1,2 @@
+# The product's billing-offer.js, byte for byte: test/pricing-model.test.mjs checks its sha256.
+test/fixtures/billing-offer.cjs -text

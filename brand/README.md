@@ -1,6 +1,8 @@
 # Temporary santan.ai brand (Q11)
 
-Supplied 16 October 2026. **Temporary.** Replace when a finished kit exists. There is no Pima logotype yet.
+*Renamed 4 December 2026 (KAN-285; register 33 D137): the product is **Santan**, not Pima. The old name is kept only where it is struck or quoted.*
+
+Supplied 16 October 2026. **Temporary.** Replace when a finished kit exists. There is no Santan logotype yet.
 
 **Use SVG on the site.** PNG is a raster fallback (Open Graph, email, or a host that will not serve SVG). Navy SVG filenames originally had spaces (`Navy Blue` / `Navy BLue`); they were renamed to kebab-case so URLs stay clean. Do not reintroduce spaces.
 
@@ -33,17 +35,17 @@ Matching `.png` files exist with the same stems. Implementation should `<img src
 
 Favicon: navy icon SVG on light; PNG icon if a raster favicon is required. Dedicated OG art is still Q12; until then, rasterize the navy lockup on White Smoke (PNG is already that).
 
-## How it sits with Pima
+## How it sits with Santan
 
-- These marks are **santan.ai**, company identity. The wordmark reads `santan.ai`, not Pima.
-- **Pima** is typeset as the product name, not as a logo, until a Pima mark exists.
-- Header: navy lockup linking `/`, with the word **Pima** nearby as the product (not a second competing logo).
-- Footer: lockup + © santan.ai. No ™ or ® on Pima (L9).
+- These marks are **santan.ai**, company identity. The wordmark reads `santan.ai`, not Santan.
+- ~~**Pima** is typeset as the product name, not as a logo, until a Pima mark exists.~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25: “Drop typeset name”)* The product's name is not typeset beside the lockup; the copy says Santan.
+- Header: navy lockup linking `/`~~, with the word **Pima** nearby as the product (not a second competing logo).~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* , nothing beside it.
+- Footer: lockup + © santan.ai. No ™ or ® on Santan (L9).
 - Do not stretch, outline, recolor, add drop shadows, or put the mark on a competing hue.
 - Do not use the eight Beta testers or any customer mark next to this lockup.
 
 ## Not in this kit
 
-- A Pima product mark
+- A Santan product mark
 - Type files
 - Spacing/clear-space spec beyond “do not crowd the rounded square”

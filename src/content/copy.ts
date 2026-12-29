@@ -5,32 +5,43 @@
  * Positioning options A and C–F stay in docs/content.md. Do not delete them.
  */
 
-export const productName = "Pima" as const;
+import {
+  FALLBACK_TRIAL_WORDS,
+  WORDS,
+  demoButton,
+  demoSentence,
+} from "../scripts/pricing-model";
+
+export const productName = "Santan" as const;
 export const companyName = "santan.ai" as const;
 
 export const cuiCanonical =
-  "Commercial Pima is not FedRAMP authorized and is not FedRAMP Moderate equivalent. It is not for Controlled Unclassified Information (CUI) or covered defense information. A defense contractor who puts CUI into this service can break their own contract. A path for CUI would be a later, separate deployment. That deployment is not for sale now." as const;
+  "Commercial Santan is not FedRAMP authorized and is not FedRAMP Moderate equivalent. It is not for Controlled Unclassified Information (CUI) or covered defense information. A defense contractor who puts CUI into this service can break their own contract. A path for CUI would be a later, separate deployment. That deployment is not for sale now." as const;
 
 export const cuiCheckbox =
-  "I understand that commercial Pima is not for Controlled Unclassified Information or covered defense information, and is not FedRAMP authorized." as const;
+  "I understand that commercial Santan is not for Controlled Unclassified Information or covered defense information, and is not FedRAMP authorized." as const;
 
 /**
  * Q6. Option B, split so the title is one sentence.
  * Current homepage headline. Not a decided slogan. Do not label it as the brand line.
  */
-export const homepageHeadline = "Pima is for the unclassified schedule." as const;
+export const homepageHeadline = "Santan is for the unclassified schedule." as const;
 
 export const homeLede =
-  "Pima is santan.ai’s project-controls platform. Light Scheduler is the first module for sale. You buy named seats; santan.ai quotes." as const;
+  "Santan is santan.ai’s project-controls platform. Light Scheduler is the first module for sale. You buy named seats." as const;
 
+/**
+ * Self-serve sign-up, then subscribing on the Seats tab (register 33 D191
+ * rows 19 and 20; KAN-285). The pricing page replaced /buying (D191 row 25).
+ */
 export const buyingOpen =
-  "Named seats in Light Scheduler. santan.ai quotes." as const;
+  "Named seats in Light Scheduler, by subscription or by quote." as const;
 
 export const buyingLede =
-  "There are no tiers and no public price list. First accounts are created by santan.ai." as const;
+  "There are no tiers. Choose the seats, sign up, and subscribe inside Santan. Accounts that pay by invoice or purchase order are quoted and made by santan.ai." as const;
 
 export const homeBuying =
-  "santan.ai quotes named seats in Light Scheduler. There is no public price list and no tiers. There is no self-serve signup." as const;
+  "You buy named seats in Light Scheduler. There are no tiers. Choose the seats on the pricing page and subscribe inside Santan, or ask santan.ai for a quote to pay by invoice or purchase order." as const;
 
 export const seatIncludes =
   "A Light Scheduler seat is a working account: Project Registry, Calendars, Admin Panels, Security, Import / Export / Reporting, and the Assistant. None of these is a separate line item." as const;
@@ -42,9 +53,9 @@ export const intentRoutes = [
     detail: "Light Scheduler, and what a seat includes.",
   },
   {
-    href: "/buying",
-    label: "How a quote works",
-    detail: "Named seats. santan.ai quotes. No public price list.",
+    href: "/pricing",
+    label: "Pricing",
+    detail: "Named seats, by subscription or by quote.",
   },
   {
     href: "/security",
@@ -54,12 +65,37 @@ export const intentRoutes = [
 ] as const;
 
 export const paymentIntent =
-  "Card for small accounts; invoice and purchase order, net-30, for larger ones. santan.ai does not hold card numbers. There is no checkout on this site." as const;
+  "Card, when you subscribe inside Santan; payment is taken by Chargebee. Invoice and purchase order, net-30, for larger accounts, quoted by santan.ai. santan.ai does not hold card numbers. This site takes no payment." as const;
 
+/** Static, so 30-day (KAN-76); the pricing card reads the length from Chargebee. */
 export const trialNote =
-  "There is no self-serve trial. Ask for a demo." as const;
+  "A new account starts with a 30-day Demo when it subscribes. Nothing is charged until the Demo ends, and you can cancel before then." as const;
 
-/** Closing line under the homepage demo button. No response time. */
+/** The subscription card on /pricing (KAN-285). Never “free trial” (A183). */
+export const pricing = {
+  heading: "Pricing",
+  cardHeading: "Subscription",
+  cardIntro: "A new Santan account has no subscription yet. You’ll subscribe to:",
+  linesCaption: "What the subscription holds",
+  columns: ["Item", "Seats", "Amount"],
+  total: "Total",
+  pricesAfterSignup: WORDS.pricesAfterSignup,
+  seatsLabel: "Light Scheduler seats",
+  viewersLabel: "Extra Viewer seats",
+  termLegend: "Billed",
+  monthly: "Monthly",
+  yearly: "Yearly",
+  demo: demoSentence(FALLBACK_TRIAL_WORDS),
+  button: demoButton(FALLBACK_TRIAL_WORDS),
+  nextStep:
+    "After sign-up you subscribe on the Seats tab, where you can still change the number of seats. Payment is taken by Chargebee, not on this site.",
+  signupClosed: WORDS.signupClosed,
+  testSite: WORDS.testSite,
+  invoice: "Paying by invoice or purchase order? santan.ai makes those accounts.",
+  invoiceLink: "Request a quote",
+} as const;
+
+/** Closing line under the homepage walkthrough button. No response time. */
 export const homeClose =
   "santan.ai will reply. This site does not create an account." as const;
 
@@ -82,20 +118,21 @@ export const securityLede =
 export const fedrampShapeNote =
   "A FedRAMP deployment shape is designed and is not this service." as const;
 
-/** Q7 is unanswered. Do not add an authorization sentence, and do not transfer Google’s authorization onto Pima. */
+/** Q7 is unanswered. Do not add an authorization sentence, and do not transfer Google’s authorization onto Santan. */
 export const signInHow =
   "People sign in with email and a password, two-factor authentication, and roles. Sign-in happens in the product, not on this site." as const;
 
 export const signInFact = "Sign-in is Google Identity Platform." as const;
 
 export const signInGoogleCaveat =
-  "That is Google’s service. It does not authorize Pima." as const;
+  "That is Google’s service. It does not authorize Santan." as const;
 
 export const securityNotYet =
   "No SOC 2 report, no penetration-test letter, no VPAT, no standard security questionnaire pack. Buyers who need a questionnaire can use the contact page." as const;
 
+/** “Demo” means only the 30-day Demo a subscription starts with (D191 row 25). */
 export const contactIntro =
-  "Tell santan.ai whether you want a demo, a quote, or both." as const;
+  "Tell santan.ai whether you want a walkthrough, a quote, or both." as const;
 
 /** Q2 is unanswered. Do not POST the form until an inbox exists. */
 export const contactFormOpen = false as const;
@@ -103,7 +140,7 @@ export const contactFormOpen = false as const;
 export const contactFormClosed = "The request form is not open yet." as const;
 
 export const thanksBody =
-  "Thank you. santan.ai has the request. If you asked for a demo or a quote, santan.ai will reply. This site cannot create an account or take payment." as const;
+  "Thank you. santan.ai has the request. If you asked for a walkthrough or a quote, santan.ai will reply. This site cannot create an account or take payment." as const;
 
 export const thanksNext =
   "The product page describes Light Scheduler. The security page states the boundary and how data is kept apart." as const;
@@ -115,9 +152,13 @@ export const notOnFirstReleaseLabel = "Not on the first release." as const;
 
 export const copyrightLine = "© santan.ai" as const;
 
-export const ctaDemo = {
-  label: "Request a demo",
-  href: "/contact?intent=demo",
+/**
+ * Was “Request a demo” (Drew, 3–4 December 2026: “Request a walkthrough”;
+ * D191 row 25), so “Demo” only ever means the 30-day Demo.
+ */
+export const ctaWalkthrough = {
+  label: "Request a walkthrough",
+  href: "/contact?intent=walkthrough",
 } as const;
 
 export const ctaQuote = {
@@ -125,46 +166,60 @@ export const ctaQuote = {
   href: "/contact?intent=quote",
 } as const;
 
-/** Sign in is omitted. Q1: Beta has no live URL. */
+/**
+ * Sign in and the header's Demo button (Drew, 3–4 December 2026: “Pricing +
+ * Sign in + CTA”; D191 row 25). Shown only when PUBLIC_SANTAN_APP_ORIGIN is
+ * set. The button goes to /pricing, so the visitor picks seats first; the
+ * pricing card's own button goes to sign-up. Static: the length is not read
+ * from Chargebee here (the card reads it).
+ */
+export const signInLabel = "Sign in" as const;
+
+export const headerDemo = {
+  label: "Start your 30-day Demo",
+  href: "/pricing",
+} as const;
+
+/** The header and footer nav. Sign in is added after it when PUBLIC_SANTAN_APP_ORIGIN is set (KAN-285); it was omitted while the product had no live URL (Q1). */
 export const primaryNav = [
   { label: "Product", href: "/product" },
-  { label: "Buying", href: "/buying" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Security", href: "/security" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
 export const seo = {
   home: {
-    title: "Pima by santan.ai — the unclassified schedule",
+    title: "Santan by santan.ai — the unclassified schedule",
     description:
-      "Pima is for unclassified planning, internal projects, commercial work, and proposals before award. First release: Light Scheduler. Price and demo by request. Not for CUI. Not FedRAMP authorized.",
+      "Santan is for unclassified planning, internal projects, commercial work, and proposals before award. First release: Light Scheduler, by the named seat. Not for CUI. Not FedRAMP authorized.",
   },
   product: {
-    title: "Light Scheduler — Pima",
+    title: "Light Scheduler — Santan",
     description:
       "Plan unclassified work: grid, dates, Gantt, dependencies. Later modules are later. Not for CUI.",
   },
-  buying: {
-    title: "How buying works — Pima",
+  pricing: {
+    title: "Pricing — Santan",
     description:
-      "Named seats in Project Modules. No public price list. santan.ai quotes. No self-serve checkout.",
+      "Choose named seats in Light Scheduler, sign up, and subscribe inside Santan, or ask santan.ai for a quote. Not for CUI.",
   },
   security: {
-    title: "Security — Pima",
+    title: "Security — Santan",
     description:
-      "Commercial Pima is not FedRAMP authorized and not for CUI. How data is kept apart, sign-in, and the Assistant.",
+      "Commercial Santan is not FedRAMP authorized and not for CUI. How data is kept apart, sign-in, and the Assistant.",
   },
   contact: {
-    title: "Request a demo or quote — Pima",
+    title: "Request a walkthrough or quote — Santan",
     description:
-      "Ask santan.ai for a demo or a quote. No public signup. This service is not for CUI.",
+      "Ask santan.ai for a walkthrough or a quote. This service is not for CUI.",
   },
   thanks: {
-    title: "Request received — Pima",
+    title: "Request received — Santan",
     description: thanksBody,
   },
   notFound: {
-    title: "Page not found — Pima",
+    title: "Page not found — Santan",
     description: "That address is not a page on this site.",
   },
 } as const;
@@ -309,12 +364,12 @@ export const includedWithLightScheduler = [
   },
   {
     name: "Calendars",
-    summary: "Working time. Pima does not fetch holidays from the web.",
+    summary: "Working time. Santan does not fetch holidays from the web.",
   },
   {
     name: "Admin Panels",
     summary:
-      "The customer’s administrator invites people, assigns seats, suspends and removes. First accounts may be created by santan.ai.",
+      "The customer’s administrator invites people, assigns seats, suspends and removes. Accounts that pay by invoice are made by santan.ai.",
   },
   {
     name: "Security",
@@ -369,7 +424,7 @@ export const functions: readonly UnsoldItem[] = [
 ];
 
 export const assistantSummary =
-  "The Assistant proposes a change. The person keeps it or discards it. Pima is usable with AI switched off. Do not attach CUI to a prompt." as const;
+  "The Assistant proposes a change. The person keeps it or discards it. Santan is usable with AI switched off. Do not attach CUI to a prompt." as const;
 
 export const whoLead =
   "Defense contractors and commercial teams, on an ordinary cloud service:" as const;
@@ -408,6 +463,10 @@ export const productBuild =
 export const whatYouBuy =
   "Project Modules, by the named seat. A customer buys a quantity of seats in a module. An administrator assigns each seat to one person. A seat is the licence to reach that module, reading included. Losing the seat removes the module, reading included." as const;
 
+/** D145: three Viewer seats come with each full seat; more can be bought. */
+export const viewerSeatsNote =
+  "Each full seat brings three Viewer seats at no charge. A Viewer seat reads, arranges its own view and prints. More Viewer seats can be added to a subscription." as const;
+
 export const forSaleNowLead =
   "Only Light Scheduler seats are for sale now." as const;
 
@@ -416,13 +475,14 @@ export const accountShapeLead =
 
 export const accountShapes = [
   "Shared tenancy with row-level security.",
-  "Dedicated database if a customer needs it.",
+  "A dedicated database is not sold yet.",
   "A FedRAMP deployment inside an Assured Workloads boundary is designed, not authorized, not this service, not for sale now.",
   "Customer-operated on the customer’s infrastructure is not the first release.",
 ] as const;
 
+/** D197: AI Credits deferred until after launch; the customer brings their own AI account. */
 export const aiCommercials =
-  "Both credit and bring-your-own-key will stand; credits first when they exist. Quantities are unset. Credits are not built. The Beta uses the customer’s own key. If the customer uses their own key, their contract with that vendor governs." as const;
+  "AI Credits are not sold at launch. The Assistant uses the customer’s own AI account and key, and the customer’s contract with that vendor governs." as const;
 
 export const aiMetering =
   "AI is the only thing ever metered. A hard stop can only stop the Assistant, never the schedule." as const;

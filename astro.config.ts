@@ -5,6 +5,14 @@ export default defineConfig({
   site: "https://santan.ai",
   output: "static",
   trailingSlash: "never",
+  // No inline scripts (KAN-285): every script is a file under /_astro/, so the
+  // content security policy's script-src needs no hash or 'unsafe-inline'
+  // (docs/implementation-plan.md).
+  vite: {
+    build: {
+      assetsInlineLimit: 0,
+    },
+  },
   integrations: [
     sitemap({
       filter: (page) => {
@@ -14,13 +22,13 @@ export default defineConfig({
     }),
   ],
   redirects: {
-    "/pricing": {
+    "/buying": {
       status: 301,
-      destination: "/buying",
+      destination: "/pricing",
     },
     "/demo": {
       status: 301,
-      destination: "/contact?intent=demo",
+      destination: "/contact?intent=walkthrough",
     },
     "/quote": {
       status: 301,
