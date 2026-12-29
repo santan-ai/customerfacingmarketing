@@ -167,7 +167,7 @@ The first buyer conversation is with people who already buy Primavera, Microsoft
 
 ## 9. CUI and FedRAMP (mandatory)
 
-Document 54, section 4. The CUI line is **mandatory on the site, not a footnote**. Required on the product page, the security page, and any demo or contact confirmation.
+Document 54, section 4. The CUI line is **mandatory on the site, not a footnote**. Required on the product page, the security page, and any demo or contact confirmation; and on `/contact` itself while contact is by email *(28 December 2026, KAN-346: contact is an email link at launch, document 58 Q21)*.
 
 The commercial service:
 

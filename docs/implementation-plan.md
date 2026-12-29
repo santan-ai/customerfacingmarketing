@@ -6,7 +6,7 @@ How to build the site described in [requirements.md](requirements.md), [content.
 
 ## 1. Outcome
 
-A static public site on `santan.ai` with five pages, a demo/quote form, and a CUI statement that cannot be missed. Independently deployed. Marketing tools stay in this repository so they never land in the product. ~~**Sign in is omitted** until the product has a live URL (Q1).~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* Sign in, the header's Demo button and the pricing card's form follow `PUBLIC_SANTAN_APP_ORIGIN`.
+A static public site on `santan.ai` with five pages, ~~a demo/quote form,~~ *(28 December 2026, KAN-346: contact is an email link at launch, document 58 Q21)* an email link for a walkthrough or a quote, and a CUI statement that cannot be missed. Independently deployed. Marketing tools stay in this repository so they never land in the product. ~~**Sign in is omitted** until the product has a live URL (Q1).~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* Sign in, the header's Demo button and the pricing card's form follow `PUBLIC_SANTAN_APP_ORIGIN`.
 
 ## 2. Stack
 
@@ -89,7 +89,7 @@ Create only when implementation starts.
 │   ├── components/
 │   │   ├── Header.astro
 │   │   ├── Footer.astro
-│   │   ├── CuiNotice.astro        full canonical text on product, security, thanks
+│   │   ├── CuiNotice.astro        full canonical text on product, pricing, security, contact, thanks
 │   │   ├── CtaRow.astro
 │   │   ├── PlanFigure.astro       Light Scheduler still; placeholder until santan.ai supplies one
 │   │   ├── ModuleList.astro       later-vs-now, never “available” for unbuilt
@@ -139,6 +139,8 @@ Source: [`brand/README.md`](../brand/README.md). Replaceable when a finished kit
 - Prefer SVG from `brand/` (navy fill `#0F264F`, white `#FFFFFF`). PNG is raster fallback. Do not recolor marks to surface Dark Blue `#0E2841`
 
 ## 6. Form behavior
+
+*(28 December 2026, KAN-346: contact is an email link at launch, document 58 Q21)* **The form is off at launch.** This section, the form rows of §2 to §4, and Phase 3 describe it for when it is opened.
 
 1. Prefill intent from `?intent=demo|quote|both`
 2. Server re-validates every field; CUI checkbox must be true
@@ -277,6 +279,8 @@ Manual is enough for v1. Automate the build and a few link/a11y checks.
 
 **Contact / thanks**
 
+- [ ] *(28 December 2026, KAN-346: contact is an email link at launch, document 58 Q21)* `/contact` gives info@santan.ai, the walkthrough and quote email links, and the full CUI notice; a test email to info@santan.ai arrives and is answered
+- [ ] The rest of this list only when the form is open
 - [ ] Cannot submit without CUI checkbox
 - [ ] No file upload
 - [ ] Thanks restates CUI
@@ -293,7 +297,7 @@ Manual is enough for v1. Automate the build and a few link/a11y checks.
 
 - [ ] Desktop and a narrow mobile viewport
 - [ ] Keyboard through nav and form
-- [ ] Confirmation flow end to end, not only a screenshot of the form
+- [ ] When the form is open: confirmation flow end to end, not only a screenshot of the form
 
 ## 10. Launch checklist (Gate 1)
 
@@ -316,7 +320,7 @@ Ops:
 - [ ] Site is this repo, not product Cloud Run
 - [ ] HTTPS on `santan.ai`
 - [ ] ~~Sign in hidden (Q1: no live application URL)~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* `PUBLIC_SANTAN_APP_ORIGIN` set for the environment; CSP allows it
-- [ ] Form inbox monitored
+- [ ] ~~Form inbox monitored~~ *(28 December 2026, KAN-346: contact is an email link at launch, document 58 Q21)* info@santan.ai monitored
 - [ ] Analytics absent or marketing-only
 
 ## 11. Worked estimate
@@ -327,11 +331,11 @@ Order of magnitude for a single implementer after copy is frozen:
 | --- | --- |
 | 1 Foundation | ~0.5 day |
 | 2 Pages | ~1–1.5 days |
-| 3 Form + function | ~0.5–1 day, blocked on Q2 |
+| 3 Form + function | ~0.5–1 day, ~~blocked on Q2~~ *(28 December 2026, KAN-346: contact is an email link at launch, document 58 Q21)* after launch |
 | 4 Domain / brand | ~0.5 day, blocked on DNS. Q11 temporary kit is in `brand/` |
 | 5 Hardening + browser pass | ~0.5 day |
 
-Critical path is **santan.ai answers**, not code: **Q2** (form inbox), **Q4** (DNS). Q1, Q5, Q6, and Q11 are decided enough to implement.
+Critical path is **santan.ai answers**, not code: ~~**Q2** (form inbox),~~ *(28 December 2026, KAN-346: contact is an email link at launch, document 58 Q21)* **Q4** (DNS). Q1, Q5, Q6, and Q11 are decided enough to implement.
 
 ## 12. Suggested first implementation commit sequence
 

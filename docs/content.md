@@ -142,7 +142,7 @@ Document 27 still needs a final one sentence. **Q6 (16 October 2026):** Option A
 
 ### CUI notice (canonical)
 
-Use this text, or a strict shortening that keeps every clause, on **product, security,** and **contact confirmation**. Do not put it in the header, footer, or homepage hero.
+Use this text, or a strict shortening that keeps every clause, on ~~**product, security,** and **contact confirmation**~~ *(28 December 2026, KAN-346: contact is an email link at launch, document 58 Q21)* **product, pricing, security, contact** (while the form is off) and **contact confirmation**. Do not put it in the header, footer, or homepage hero.
 
 > Commercial Santan is not FedRAMP authorized and is not FedRAMP Moderate equivalent. It is not for Controlled Unclassified Information (CUI) or covered defense information. A defense contractor who puts CUI into this service can break their own contract. A path for CUI would be a later, separate deployment. That deployment is not for sale now.
 
@@ -194,7 +194,7 @@ Headlines below are drafts. Body is the substance that must appear.
 - CTAs: Request a ~~demo~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* walkthrough is the filled button. Request a quote is a text link. ~~No Sign in (Q1).~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* Sign in is in the header when the origin is set. Repeat the walkthrough button at the end of the page, then one line: santan.ai will reply. This site does not create an account. No response time.
 - Three routes under the hero, in this order: what ships (`/product`), ~~how a quote works (`/buying`)~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* Pricing (`/pricing`), security (`/security`). Do not label the security tile “What this service is not.”
 
-**CUI.** No short banner and no short line in the lede. The Security tile and `/security` carry the boundary. Full canonical text is on `/product`, `/security`, and `/contact/thanks`.
+**CUI.** No short banner and no short line in the lede. The Security tile and `/security` carry the boundary. Full canonical text is on ~~`/product`, `/security`, and `/contact/thanks`~~ *(28 December 2026, KAN-346: contact is an email link at launch, document 58 Q21)* `/product`, `/pricing`, `/security`, `/contact` (while the form is off), and `/contact/thanks`.
 
 **Who.** Directly after the three routes. Lead: defense contractors and commercial teams, on an ordinary cloud service. Then four uses, each with one sentence, in this order:
 
@@ -325,7 +325,7 @@ Do not print that the Beta is joint tenancy, multiple logins, one santan.ai acco
 
 **While ~~Q2 is unanswered~~ the form is off.** ~~The page states that the request form is not open yet.~~ *(28 December 2026, KAN-346: Drew, “use info@santan.ai”; document 58 Q21, contact by an email link at launch)* The page gives info@santan.ai, an email link for a walkthrough and one for a quote, and the full CUI notice, because an email has no confirmation page to carry it. It does not show a disabled copy of the form. ~~Do not invent an inbox.~~
 
-**CUI.** No short banner on the form page. **Full canonical notice on the confirmation page** (required).
+**CUI, when the form is open.** *(28 December 2026, KAN-346: contact is an email link at launch, document 58 Q21)* No short banner on the form page. **Full canonical notice on the confirmation page** (required).
 
 **Form fields** when the form is open (keep short). Order: intent, name, organization, work email, CUI acknowledgement, then the optional fields, then submit.
 
@@ -358,7 +358,7 @@ Required CUI restatement (canonical).
 
 > [Canonical CUI notice]
 
-Do not name a person (Q5). If Q3 has an email, print it as a fallback. No “your trial is ready.” No calendar embed unless santan.ai later asks.
+Do not name a person (Q5). ~~If Q3 has an email, print it as a fallback.~~ *(28 December 2026, KAN-346: contact is an email link at launch, document 58 Q21)* The footer prints info@santan.ai on this page too. No “your trial is ready.” No calendar embed unless santan.ai later asks.
 
 After the canonical notice, link to `/product` and `/security` so a colleague can read what was requested and what the boundary is. Do not promise a response time.
 
@@ -384,7 +384,7 @@ Titles ≤ ~60 characters where possible. Every public page includes CUI in the 
 
 > The Assistant proposes a change. The person keeps it or discards it. Santan is usable with AI switched off.
 
-> Commercial Santan is not FedRAMP authorized and is not for CUI. The full canonical notice belongs on product, security, and thanks.
+> Commercial Santan is not FedRAMP authorized and is not for CUI. The full canonical notice belongs on ~~product, security, and thanks~~ *(28 December 2026, KAN-346: contact is an email link at launch, document 58 Q21)* product, pricing, security, contact, and thanks.
 
 **Do not use**
 

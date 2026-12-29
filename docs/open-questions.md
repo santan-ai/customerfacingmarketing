@@ -8,6 +8,8 @@ Owner on every row is santan.ai unless noted. Update this file when a decision l
 
 ## Launch blockers still open
 
+*(28 December 2026, KAN-346: contact is an email link at launch, document 58 Q21)* **Only Q4 is still open.** Q2 no longer blocks the launch, and Q3 is resolved.
+
 | ID | Question | Why it matters | Placeholder if unanswered |
 | --- | --- | --- | --- |
 | Q2 | Which inbox receives demo and quote requests? | Form delivery. C5 support address does not exist yet | ~~Block form go-live; page can still explain “email us” only if Q3 is answered~~ *(28 December 2026, KAN-346: Drew, “use info@santan.ai”; document 58 Q21, contact by an email link at launch)* **Not a launch blocker:** the form stays off at launch, and requests come by email |
