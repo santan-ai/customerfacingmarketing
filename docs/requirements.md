@@ -167,7 +167,7 @@ The first buyer conversation is with people who already buy Primavera, Microsoft
 
 ## 9. CUI and FedRAMP (mandatory)
 
-Document 54, section 4. The CUI line is **mandatory on the site, not a footnote**. Required on the product page, the security page, and any demo or contact confirmation.
+Document 54, section 4. The CUI line is **mandatory on the site, not a footnote**. Required on the product page, the security page, and any demo or contact confirmation; and on `/contact` itself while contact is by email *(28 December 2026, KAN-346: contact is an email link at launch, document 58 Q21)*.
 
 The commercial service:
 
@@ -192,7 +192,7 @@ Document 54, section 7. Say them as facts. Do not turn them into a certification
 
 A security overview page is wanted (document 54, S1). A standard questionnaire answer set does not exist yet.
 
-**Do not invent:** SOC 2, a penetration test, a VPAT. Those are later (S3 is Gate 2–3; VPAT is Gate 2). `security.txt` is a **product** task (S4), not marketing copy.
+**Do not invent:** SOC 2, a penetration test, a VPAT. Those are later (S3 is Gate 2–3; VPAT is Gate 2). ~~`security.txt` is a **product** task (S4), not marketing copy.~~ *(28 December 2026, KAN-347: superseded by document 58 Q22, answered 28 October 2026)* This site serves its own `security.txt`, with the product’s contact.
 
 ## 11. Legal
 

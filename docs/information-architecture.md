@@ -45,7 +45,7 @@ Mobile: same items in a simple disclosure. Do not invent extra items (“Resourc
 
 ### CUI chrome
 
-Do not put a short CUI banner in the header or footer. Do not print “This service is not for CUI and is not FedRAMP authorized.” Full canonical text is on `/product`, `/security`, and `/contact/thanks`. The Security nav item and `/security` are how other pages reach the boundary.
+Do not put a short CUI banner in the header or footer. Do not print “This service is not for CUI and is not FedRAMP authorized.” Full canonical text is on ~~`/product`, `/security`, and `/contact/thanks`~~ *(28 December 2026, KAN-346: contact is an email link at launch, document 58 Q21)* `/product`, `/pricing`, `/security`, `/contact` (while the form is off), and `/contact/thanks`. The Security nav item and `/security` are how other pages reach the boundary.
 
 ### Footer
 
@@ -53,7 +53,7 @@ Do not put a short CUI banner in the header or footer. Do not print “This serv
 - Product, ~~Buying~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* Pricing, Security, Contact
 - ~~No Sign in (Q1)~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* Sign in, when the origin is set
 - Terms, Privacy (if Q8 / Q9)
-- Email (if Q3)
+- Email ~~(if Q3)~~ *(28 December 2026, KAN-346: Drew, “use info@santan.ai”; document 58 Q21, contact by an email link at launch)*: info@santan.ai
 - © santan.ai
 
 ## Page intents and primary actions
@@ -65,7 +65,7 @@ Do not put a short CUI banner in the header or footer. Do not print “This serv
 | ~~Buying~~ | ~~Named seats, quote from santan.ai, no public price list, no checkout~~ | ~~Request a quote~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* |
 | Pricing | Named seats and a term, Chargebee's prices, the Demo, that sign-up and payment happen in Santan; invoice accounts by quote | Start your N-day Demo (to `{origin}/signup.html`); Request a quote |
 | Security | Not authorized, not for CUI; isolation facts first after CUI; no fake certs | Contact santan.ai |
-| Contact | How to ask; acknowledgement of CUI | Submit form |
+| Contact | How to ask; ~~acknowledgement of CUI~~ *(28 December 2026, KAN-346: contact is an email link at launch, document 58 Q21)* the full CUI notice | ~~Submit form~~ Email info@santan.ai |
 | Thanks | Request received; CUI again; no account was created; santan.ai will reply | Done |
 
 ## Conversion
@@ -73,7 +73,8 @@ Do not put a short CUI banner in the header or footer. Do not print “This serv
 ~~One conversion: **talk to santan.ai**.~~ *(4 December 2026, KAN-285: register 33 D191 row 19, Drew, 26 November 2026: “Self-serve from day one”)* Two conversions: **talk to santan.ai**, and **sign up in Santan**.
 
 ```text
-any page  →  /contact?intent=demo|quote|both  →  POST  →  /contact/thanks
+any page  →  /contact?intent=walkthrough|quote|both  →  an email to info@santan.ai
+(when the form is open: → POST → /contact/thanks; was the only route until 28 December 2026, KAN-346)
 existing customer  →  Sign in → {origin}/ (when PUBLIC_SANTAN_APP_ORIGIN is set)
                        (was: not offered on this site until Q1 has a live URL)
 header button  →  /pricing  →  card (seats, viewers, term)  →  GET {origin}/signup.html  →  account made  →  Seats tab  →  Subscribe (Chargebee)
@@ -81,7 +82,7 @@ header button  →  /pricing  →  card (seats, viewers, term)  →  GET {origin
 
 ~~There is no second funnel (trial, signup, pay).~~ *(4 December 2026, KAN-285: register 33 D191 row 20, Drew, 27 November 2026: “Separating account creation and subscription is the correct answer”)* The second funnel ends on this site at the GET to `{origin}/signup.html`; sign-up, the Demo and payment are Santan's and Chargebee's. Do not add calendar widgets, chat, or “book a time” unless santan.ai asks.
 
-Query `intent` prefills the form radio. Direct `/contact` defaults to **Both** or unselected-required, implementer’s choice; recommended default ~~**Demo**~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* **Walkthrough** (`?intent=demo` still selects it).
+Query `intent` prefills the form radio, when the form is open; while it is off, `intent` changes nothing *(28 December 2026, KAN-346: contact is an email link at launch, document 58 Q21)*. Direct `/contact` defaults to **Both** or unselected-required, implementer’s choice; recommended default ~~**Demo**~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* **Walkthrough** (`?intent=demo` still selects it).
 
 ## Redirects and aliases
 
@@ -104,7 +105,7 @@ Do not create `/blog`, `/careers`, `/customers`, `/legal`, `/terms`, `/privacy`,
 - `sitemap.xml` of the five indexable URLs
 - `robots.txt` allow all except thanks if you prefer; thanks with `noindex` is enough
 - Open Graph on each indexable page from [content.md](content.md) titles/descriptions
-- Do not publish a marketing `security.txt` pretending to be the product’s (S4 is a product task)
+- ~~Do not publish a marketing `security.txt` pretending to be the product’s (S4 is a product task)~~ *(28 December 2026, KAN-347: superseded by document 58 Q22, answered 28 October 2026)* `/.well-known/security.txt` is served for this origin, with the product’s contact
 
 ## Accessibility and reading order
 
@@ -124,7 +125,7 @@ Gate 1 “done when” mapped to IA:
 | What Santan is | Home hero (unclassified schedule) |
 | First thing for sale is Light Scheduler | Home lede + Product `h1` |
 | ~~Price and trial by request~~ Seats, prices and the Demo | ~~Home + Buying + Contact (no other path)~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* Home + Pricing |
-| Not for CUI; not FedRAMP authorized | Full canonical text on product, security, thanks; Security nav from every page |
+| Not for CUI; not FedRAMP authorized | Full canonical text on product, ~~security, thanks~~ *(28 December 2026, KAN-346: contact is an email link at launch, document 58 Q21)* pricing, security, contact, thanks; Security nav from every page |
 | Ask for ~~demo~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* walkthrough or quote | Header Contact + page CTAs + `/contact` |
 | ~~Cannot create an account~~ Cannot create an account on this site | ~~No signup route; Sign in omitted~~ *(4 December 2026, KAN-285: register 33 D191 row 19, Drew, 26 November 2026: “Self-serve from day one”)* No signup route here; sign-up is Santan's `{origin}/signup.html` |
 | ~~Cannot pay~~ Cannot pay on this site | ~~No checkout route~~ *(4 December 2026, KAN-285: register 33 D191 row 20, Drew, 27 November 2026: “Separating account creation and subscription is the correct answer”)* No checkout route; payment is Chargebee's, inside Santan |

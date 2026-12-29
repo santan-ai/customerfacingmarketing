@@ -1,5 +1,12 @@
 ---
-import { contactFormClosed, contactFormOpen, cuiCheckbox } from "../content/copy";
+import {
+  contactEmail,
+  contactEmailLead,
+  contactEmailLinks,
+  contactFormOpen,
+  cuiCheckbox,
+} from "../content/copy";
+import CuiNotice from "./CuiNotice.astro";
 
 /* "demo" is the old name for a walkthrough (D191 row 25); old links still work. */
 const intentRaw = Astro.url.searchParams.get("intent")?.trim().toLowerCase();
@@ -119,7 +126,21 @@ const intent =
       </fieldset>
     </form>
   ) : (
-    <p class="closed-note">{contactFormClosed}</p>
+    <div class="contact-email">
+      <p>
+        {contactEmailLead} <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+      </p>
+      <div class="cta-row">
+        {
+          contactEmailLinks.map((link) => (
+            <a class="cta" href={link.href}>
+              {link.label}
+            </a>
+          ))
+        }
+      </div>
+      <CuiNotice />
+    </div>
   )
 }
 
@@ -259,8 +280,14 @@ const intent =
     padding: 0.4rem 0;
   }
 
-  .closed-note {
+  .contact-email {
+    display: grid;
+    gap: var(--space-md);
     margin: var(--space-md) 0 0;
-    font-weight: 600;
+  }
+
+  .contact-email p,
+  .contact-email .cta-row {
+    margin: 0;
   }
 </style>

@@ -3,6 +3,11 @@ name: CI
 on:
   push:
   pull_request:
+  # Mondays, so that security.txt nearing its Expires fails here without a push
+  # (KAN-347). GitHub stops schedules in a public repository after 60 days
+  # without activity, and emails to say so.
+  schedule:
+    - cron: "0 15 * * 1"
 
 permissions:
   contents: read
@@ -39,6 +44,12 @@ jobs:
           grep -q 'Sign-up is not open yet.' dist/pricing/index.html
           grep -q 'Request a quote' dist/pricing/index.html
           grep -q 'url=/pricing' dist/buying/index.html
+          # The page's own links: the footer has the bare address on every page.
+          grep -q 'mailto:info@santan.ai?subject=Walkthrough%20request' dist/contact/index.html
+          grep -q 'mailto:info@santan.ai?subject=Quote%20request' dist/contact/index.html
+          grep -q 'class="cui-notice"' dist/contact/index.html
+          ! grep -q 'not open yet' dist/contact/index.html || exit 1
+          cmp public/.well-known/security.txt dist/.well-known/security.txt
           ! grep -rqiE 'free trial|\$[0-9]' --include='*.html' dist || exit 1
           ! grep -rqi 'Request a demo' --include='*.html' dist || exit 1
 

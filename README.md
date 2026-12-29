@@ -6,7 +6,7 @@ Public marketing site for **Santan**, a project-controls platform from [**santan
 
 This repository is the company-domain website. It is not the product, not a folder of the product repository, and not served by the product’s Cloud Run service.
 
-**Status:** first version is implemented (Astro + TypeScript). The contact form is closed until an inbox exists (Q2). ~~Sign in stays hidden.~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* Sign in, the header's Demo button and the pricing card's form appear when `PUBLIC_SANTAN_APP_ORIGIN` is set.
+**Status:** first version is implemented (Astro + TypeScript). ~~The contact form is closed until an inbox exists (Q2).~~ *(28 December 2026, KAN-346: Drew, “use info@santan.ai”; document 58 Q21, contact by an email link at launch)* Contact is an email link to info@santan.ai; the form stays off. `/.well-known/security.txt` names the same address, and `npm test` fails from 30 days before it expires; CI also runs every Monday, so that is seen without a push. Its contact and expiry are kept in step with Santan’s own by hand. ~~Sign in stays hidden.~~ *(4 December 2026, KAN-285: Drew's answers of 3–4 December 2026, register 33 D191 row 25)* Sign in, the header's Demo button and the pricing card's form appear when `PUBLIC_SANTAN_APP_ORIGIN` is set.
 
 **Stack (decided):** Astro and TypeScript.
 
@@ -90,7 +90,7 @@ Do not pick a final application hostname in this repo.
 ```sh
 npm ci
 npm run check
-npm test                       # test/*.test.mjs: the card's model against the product's billing-offer.js (a pinned copy)
+npm test                       # test/*.test.mjs: the card's model against the product's billing-offer.js (a pinned copy); security.txt
 npm run build                  # origin unset
 PUBLIC_SANTAN_APP_ORIGIN=https://app.example.invalid npm run build
 ```
