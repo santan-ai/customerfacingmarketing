@@ -8,6 +8,9 @@
  *
  * Both are asked at once, each given 5 seconds; either failing leaves the
  * card as it is, without amounts. No credentials are sent with the fetch.
+ * The browser may keep the offer as long as the product says (Cache-Control:
+ * five minutes, or one when Chargebee gave no prices), so a page view does
+ * not always ask the application again.
  * Everything Chargebee wrote goes into the page as text (textContent), never
  * as HTML. No third-party script: both come from the Santan application.
  */
@@ -50,7 +53,6 @@ async function fetchOffer(origin: string): Promise<Offer | null> {
   try {
     const res = await fetch(`${origin}/api/public/offer`, {
       credentials: "omit",
-      cache: "no-store",
       referrerPolicy: "no-referrer",
       headers: { Accept: "application/json" },
       signal: controller.signal,
