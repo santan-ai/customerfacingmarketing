@@ -21,7 +21,7 @@ Chosen for a small, copy-heavy, mostly static site that must stay out of the pro
 | Fonts | Self-hosted; one sans family | Marketing may use web fonts. Self-host so the security story is not undercut by a Google Fonts runtime fetch |
 | Forms | Native POST to a small function; email to the Q2 inbox | Form tools are allowed here. No CRM until asked |
 | Spam | Honeypot + server rate limit; Turnstile/reCAPTCHA if Q14 | |
-| Hosting | **Firebase Hosting** or **Cloud Storage + Cloud CDN + HTTPS load balancer** on GCP | Same cloud as the product, different service. Not the product Cloud Run |
+| Hosting | ~~**Firebase Hosting** or~~ **Cloud Storage + Cloud CDN + HTTPS load balancer** on GCP *(31 December 2026, KAN-183: document 58 Q19; built in [infra/](../infra/README.md))* | Same cloud as the product, different service. Not the product Cloud Run |
 | DNS / TLS | `santan.ai` apex + `www` redirect (Q4) | |
 | CI | GitHub Actions: install, typecheck, build, preview | Product CI suite does **not** apply |
 | Analytics | None at launch (Q13) | Slot in the layout, dark by default |

@@ -83,3 +83,24 @@ jobs:
               exit 1
             fi
           done
+
+  # The hosting (infra/, KAN-183): no cloud, no identity.
+  infra:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # The pinned version, checked against its published checksum.
+      - name: Install OpenTofu
+        run: |
+          ./tools/install-tofu.sh "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Format, validate, test
+        working-directory: infra
+        run: |
+          tofu fmt -check -diff
+          tofu init -backend=false -lockfile=readonly
+          tofu validate
+          tofu test

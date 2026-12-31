@@ -79,6 +79,10 @@ Do not pick a final application hostname in this repo.
 - Marks: SVG first (icon, wordmark, lockup; navy and white). PNG is fallback. See [brand/](brand/README.md)
 - Homepage headline is Option B (split): “Santan is for the unclassified schedule.” Other positioning drafts stay in [docs/content.md](docs/content.md)
 
+## Hosting and publishing
+
+*Added 31 December 2026 (KAN-183).* [infra/](infra/README.md) is the hosting; `.github/workflows/publish.yml` publishes `main`, once it is switched on. **A new page needs a route in `infra/main.tf`** (`npm test` says so). `./tools/prove-site.sh` checks the live site.
+
 ## Build settings
 
 *Added 4 December 2026 (KAN-285).*
