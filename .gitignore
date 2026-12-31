@@ -7,3 +7,8 @@ dist/
 # Playwright (e2e/, optional)
 test-results/
 playwright-report/
+
+# OpenTofu (infra/)
+.terraform/
+*.tfstate*
+*.tfplan

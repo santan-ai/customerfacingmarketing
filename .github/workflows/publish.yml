@@ -1,0 +1,91 @@
+name: publish
+
+# The site, to its bucket, on every push to main (KAN-183). OFF until the
+# repository variable SANTAN_WEB_PUBLISH is "on" (runbook 13 step 15 in
+# santan-ai/pima).
+#
+# Two jobs on purpose. build runs npm packages and may not ask for a token;
+# publish holds the token and runs nothing from npm.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One at a time; a newer push replaces one that is still waiting.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && vars.SANTAN_WEB_PUBLISH == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      # Unset: no Sign in, no sign-up, no prices. Setting it is KAN-349, with
+      # app_origin in infra/, or the site's own policy blocks the application.
+      - run: npm run build
+        env:
+          PUBLIC_SANTAN_APP_ORIGIN: ${{ vars.PUBLIC_SANTAN_APP_ORIGIN }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist
+          if-no-files-found: error
+          include-hidden-files: true # .well-known/security.txt
+          retention-days: 7
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      BUCKET: gs://prj-santan-web-site
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+
+      - name: The build is whole
+        run: |
+          for f in index.html 404.html pricing/index.html .well-known/security.txt _astro; do
+            [ -e "dist/$f" ] || { echo "The build has no $f" >&2; exit 1; }
+          done
+
+      # Google's own action, pinned by commit (v3), as in santan-ai/pima.
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093
+        with:
+          workload_identity_provider: ${{ vars.SANTAN_WEB_WIF_PROVIDER }}
+          service_account: deploy-web@prj-santan-cicd.iam.gserviceaccount.com
+
+      # Scripts and styles first: their names change with their contents, so a
+      # page is never served before the files it names. Old ones stay, because
+      # a page cached a moment ago still names them.
+      - name: Scripts and styles
+        run: |
+          gcloud storage rsync dist/_astro "$BUCKET/_astro" --recursive \
+            --cache-control="public, max-age=31536000, immutable"
+
+      # Then the rest, at most five minutes old in any cache. A file the build
+      # no longer has is deleted (and kept 30 days as an old version).
+      - name: Pages and the rest
+        run: |
+          gcloud storage rsync dist "$BUCKET" --recursive \
+            --exclude='^_astro/.*' --delete-unmatched-destination-objects \
+            --cache-control="public, max-age=300"
