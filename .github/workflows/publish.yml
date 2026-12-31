@@ -57,7 +57,8 @@ jobs:
     env:
       BUCKET: gs://prj-santan-web-site
     steps:
-      - uses: actions/download-artifact@v4
+      # Pinned by commit (v4): this job holds the token.
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: site
           path: dist

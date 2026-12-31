@@ -17,6 +17,11 @@ run "without_the_application" {
     error_message = "With no application origin the policy allows this site only."
   }
   assert {
+    condition = alltrue([for b in [google_compute_backend_bucket.site, google_compute_backend_bucket.assets] :
+    b.cdn_policy[0].cache_mode == "FORCE_CACHE_ALL" && b.custom_response_headers == google_compute_backend_bucket.site.custom_response_headers])
+    error_message = "Both backends cache a private bucket and send the same headers."
+  }
+  assert {
     condition     = google_storage_bucket_iam_member.load_balancer.member == "serviceAccount:service-123456789012@https-lb.iam.gserviceaccount.com"
     error_message = "The load balancer's own account reads the bucket."
   }

@@ -4,7 +4,6 @@ locals {
   # <page>/index.html, so each page needs a route.
   # test/hosting.test.mjs fails when this list and the site disagree.
   pages = [
-    "/buying",
     "/contact",
     "/contact/thanks",
     "/demo",
@@ -13,6 +12,12 @@ locals {
     "/quote",
     "/security",
   ]
+
+  # Old addresses, answered 301. /demo and /quote are pages above, not here:
+  # their addresses carry ?intent=, which a load balancer redirect cannot add.
+  redirects = {
+    "/buying" = "/pricing"
+  }
 
   www    = "www.${var.domain}"
   origin = var.app_origin == null ? "" : " ${var.app_origin}"
@@ -26,6 +31,14 @@ locals {
     "base-uri 'self'",
     "frame-ancestors 'none'",
   ])
+
+  headers = [
+    "Content-Security-Policy: ${local.csp}",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: strict-origin-when-cross-origin",
+    # One day [C], and this name only: raise it once the site has settled.
+    "Strict-Transport-Security: max-age=86400",
+  ]
 
   ip_versions = { v4 = "IPV4", v6 = "IPV6" }
 }
@@ -42,6 +55,14 @@ resource "google_storage_bucket" "site" {
   location                    = "US-CENTRAL1"
   uniform_bucket_level_access = true
   public_access_prevention    = "enforced"
+
+  # The site's own page for a missing address, with a 404. A load balancer's
+  # custom error response cannot do it: Google allows that only with a public
+  # bucket. NOT PROVED with a private one: tools/prove-site.sh says. If it
+  # fails, a missing address shows Google's plain 404 instead.
+  website {
+    not_found_page = "404.html"
+  }
 
   # A bad publish can be undone: a replaced or deleted file is kept 30 days.
   versioning {
@@ -67,31 +88,53 @@ resource "google_storage_bucket_iam_member" "load_balancer" {
   depends_on = [google_compute_backend_bucket.site]
 }
 
-# All that CI may do here: write the site's files.
+# All that CI may do here: write the site's files, and read the bucket's
+# settings, which gcloud storage rsync does when it writes to the top of one.
 resource "google_storage_bucket_iam_member" "publisher" {
   bucket = google_storage_bucket.site.name
   role   = "roles/storage.objectUser"
   member = "serviceAccount:${var.publisher}"
 }
 
+resource "google_storage_bucket_iam_member" "publisher_bucket" {
+  bucket = google_storage_bucket.site.name
+  role   = "roles/storage.legacyBucketReader"
+  member = "serviceAccount:${var.publisher}"
+}
+
 # --------------------------------------------------------- the CDN, headers --
+# Google caches from a private bucket only with FORCE_CACHE_ALL, which sets
+# one lifetime for the whole backend. So there are two, on the one bucket:
+# pages for five minutes, and /_astro/, whose file names change with their
+# contents, for a year. publish.yml gives the files the same lifetimes.
 resource "google_compute_backend_bucket" "site" {
   name        = "santan-web"
   bucket_name = google_storage_bucket.site.name
   enable_cdn  = true
 
-  # How long each file is cached is set on the file by publish.yml.
   cdn_policy {
-    cache_mode = "USE_ORIGIN_HEADERS"
+    cache_mode  = "FORCE_CACHE_ALL"
+    default_ttl = 300
+    client_ttl  = 300
+    # Never the old page after the five minutes: Google's default is a day.
+    serve_while_stale = 0
   }
 
-  custom_response_headers = [
-    "Content-Security-Policy: ${local.csp}",
-    "X-Content-Type-Options: nosniff",
-    "Referrer-Policy: strict-origin-when-cross-origin",
-    # One day [C], and this name only: raise it once the site has settled.
-    "Strict-Transport-Security: max-age=86400",
-  ]
+  custom_response_headers = local.headers
+}
+
+resource "google_compute_backend_bucket" "assets" {
+  name        = "santan-web-assets"
+  bucket_name = google_storage_bucket.site.name
+  enable_cdn  = true
+
+  cdn_policy {
+    cache_mode  = "FORCE_CACHE_ALL"
+    default_ttl = 31536000
+    client_ttl  = 31536000
+  }
+
+  custom_response_headers = local.headers
 }
 
 # ----------------------------------------------------------- the addresses --
@@ -110,10 +153,10 @@ resource "google_compute_global_address" "web" {
 resource "google_compute_url_map" "https" {
   name = "santan-web-https"
 
-  # www, and any other name, goes to the site's one address.
+  # www, and any other name, goes to the site's one address. No
+  # https_redirect in this map: Google allows it only on the http one.
   default_url_redirect {
     host_redirect          = var.domain
-    https_redirect         = true
     redirect_response_code = "MOVED_PERMANENTLY_DEFAULT"
     strip_query            = false
   }
@@ -127,13 +170,9 @@ resource "google_compute_url_map" "https" {
     name            = "site"
     default_service = google_compute_backend_bucket.site.id
 
-    # The site's own page for a missing address, still answered as 404.
-    default_custom_error_response_policy {
-      error_response_rule {
-        match_response_codes = ["404"]
-        path                 = "/404.html"
-      }
-      error_service = google_compute_backend_bucket.site.id
+    path_rule {
+      paths   = ["/_astro/*"]
+      service = google_compute_backend_bucket.assets.id
     }
 
     path_rule {
@@ -159,6 +198,18 @@ resource "google_compute_url_map" "https" {
       }
     }
 
+    dynamic "path_rule" {
+      for_each = local.redirects
+      content {
+        paths = [path_rule.key, "${path_rule.key}/"]
+        url_redirect {
+          path_redirect          = path_rule.value
+          redirect_response_code = "MOVED_PERMANENTLY_DEFAULT"
+          strip_query            = false
+        }
+      }
+    }
+
     # /pricing/ goes to /pricing.
     dynamic "path_rule" {
       for_each = local.pages
@@ -166,7 +217,6 @@ resource "google_compute_url_map" "https" {
         paths = ["${path_rule.value}/"]
         url_redirect {
           path_redirect          = path_rule.value
-          https_redirect         = true
           redirect_response_code = "MOVED_PERMANENTLY_DEFAULT"
           strip_query            = false
         }
