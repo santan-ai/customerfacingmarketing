@@ -134,6 +134,8 @@ Document 27 still needs a final one sentence. **Q6 (16 October 2026):** Option A
 
 **Risk:** “The tools you already buy” invites a bake-off. Keep competitors off the homepage headline.
 
+*(2 January 2027)* **Until launch** the homepage is a coming-soon page with the headline “Cloud Platform Project Controls Powered by AI”; Option B returns with the full homepage.
+
 **Current build:** Option B is split across the homepage title and lede. The title is “Santan is for the unclassified schedule.” The lede carries the platform, that Light Scheduler is the first module for sale, and named seats. The four uses are expanded in “Who it is for,” not restated in the headline. Still not a decided slogan. To change later, replace those two strings. Do not pick D as the only sentence. Do not pick F without stripping competitor echo if it reads as C7.
 
 **Frame Light Scheduler as a fit.** The missing Master Scheduler features (baseline, float, critical path, EVMS foundation) are the formal apparatus this module is without. Say that as scope. Do not lead with “first module” or “not on the first release” as if the product were a stub.

@@ -85,7 +85,7 @@ test("offer switched off: no amounts, 30-day, the form still goes to sign-up", a
 test("the header: Sign in and the Demo button to /pricing", async ({ page }) => {
   await stubApp(page);
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto(`${BASE}/`);
+  await page.goto(`${BASE}/product`);
   const nav = page.locator(".nav-desktop");
   await expect(nav.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", `${ORIGIN}/`);
   await expect(nav.getByRole("link", { name: "Start your 30-day Demo" })).toHaveAttribute("href", "/pricing");
@@ -160,11 +160,11 @@ test("tablet widths use the menu; the desktop nav sits on one line from 64rem", 
   await stubApp(page);
   for (const width of [768, 900]) {
     await page.setViewportSize({ width, height: 800 });
-    await page.goto(`${BASE}/`);
+    await page.goto(`${BASE}/product`);
     await expect(page.locator(".nav-disclosure")).toBeVisible();
   }
   await page.setViewportSize({ width: 1024, height: 800 });
-  await page.goto(`${BASE}/`);
+  await page.goto(`${BASE}/product`);
   const header = await page.locator(".site-header").boundingBox();
   expect(header.height).toBeLessThan(90);
 });
@@ -188,7 +188,7 @@ test("the header's button on /pricing lands on the card, below the header; the m
 test("a landscape phone reaches every item in the open menu", async ({ page }) => {
   await stubApp(page);
   await page.setViewportSize({ width: 740, height: 360 });
-  await page.goto(`${BASE}/`);
+  await page.goto(`${BASE}/product`);
   await page.locator(".nav-disclosure summary").click();
   await page.locator(".nav-disclosure [data-header-demo]").click();
   await expect(page).toHaveURL(`${BASE}/pricing`);

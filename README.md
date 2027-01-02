@@ -78,6 +78,7 @@ Do not pick a final application hostname in this repo.
 - Colors: Dark Blue `#0E2841`, White Smoke `#F5F5F5`. Navy mark fill in SVG is `#0F264F` — do not recolor it
 - Marks: SVG first (icon, wordmark, lockup; navy and white). PNG is fallback. See [brand/](brand/README.md)
 - Homepage headline is Option B (split): “Santan is for the unclassified schedule.” Other positioning drafts stay in [docs/content.md](docs/content.md)
+- *(2 January 2027)* Until launch the homepage is a coming-soon page, with its own headline, no header or footer nav, and its own font and colors. Its text is `comingSoon` in `src/content/copy.ts`. To bring the full homepage back, restore `src/pages/index.astro` and `seo.home` from commit `384978b`
 
 ## Hosting and publishing
 

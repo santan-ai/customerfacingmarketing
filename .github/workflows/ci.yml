@@ -39,6 +39,7 @@ jobs:
         run: |
           npm run build
           ! grep -q 'Sign in' dist/index.html || exit 1
+          ! grep -q 'Sign in' dist/product/index.html || exit 1
           ! grep -q '<form' dist/pricing/index.html || exit 1
           ! grep -q 'data-origin' dist/pricing/index.html || exit 1
           grep -q 'Sign-up is not open yet.' dist/pricing/index.html
@@ -59,8 +60,9 @@ jobs:
           PUBLIC_SANTAN_APP_ORIGIN: https://app.example.invalid
         run: |
           npm run build
-          grep -q 'href="https://app.example.invalid/"' dist/index.html
-          grep -q 'Start your 30-day Demo' dist/index.html
+          # The header is on every page but the coming-soon homepage.
+          grep -q 'href="https://app.example.invalid/"' dist/product/index.html
+          grep -q 'Start your 30-day Demo' dist/product/index.html
           grep -q 'action="https://app.example.invalid/signup.html"' dist/pricing/index.html
           grep -q 'name="seats"' dist/pricing/index.html
           grep -q 'name="viewers"' dist/pricing/index.html

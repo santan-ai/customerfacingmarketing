@@ -27,6 +27,32 @@ export const cuiCheckbox =
  */
 export const homepageHeadline = "Santan is for the unclassified schedule." as const;
 
+/** The coming-soon homepage, until launch. The homepage it replaced is in git. */
+export const comingSoon = {
+  headline: "Cloud Platform Project Controls Powered by AI",
+  launch: [
+    "We will be launching our first modules,",
+    "the Light Scheduler and Viewer, in January 2027.",
+  ],
+  launchDate: "January 2027",
+  news: {
+    label: "Stay Informed",
+    href: "mailto:news@santan.ai?subject=Sign%20me%20up%20for%20the%20santan.ai%20newsletter",
+  },
+  sales: {
+    label: "Contact Sales",
+    href: "mailto:sales@santan.ai?subject=Please%20have%20someone%20from%20sales%20contact%20me",
+  },
+  platformHeading: "One platform",
+  platform: "Every module shares the same data and the same sign-in.",
+  follow: "Follow us",
+  linkedIn: {
+    label: "Follow santan.ai on LinkedIn (opens in a new tab)",
+    href: "https://www.linkedin.com/company/santan-ai/",
+  },
+  copyright: "© 2027 santan.ai, llc",
+} as const;
+
 export const homeLede =
   "Santan is santan.ai’s project-controls platform. Light Scheduler is the first module for sale. You buy named seats." as const;
 
@@ -209,9 +235,9 @@ export const primaryNav = [
 
 export const seo = {
   home: {
-    title: "Santan by santan.ai — the unclassified schedule",
+    title: "santan.ai — Cloud Platform Project Controls Powered by AI",
     description:
-      "Santan is for unclassified planning, internal projects, commercial work, and proposals before award. First release: Light Scheduler, by the named seat. Not for CUI. Not FedRAMP authorized.",
+      "santan.ai is a cloud platform for project controls, powered by AI. First modules, January 2027: Light Scheduler and Viewer. Not for CUI. Not FedRAMP authorized.",
   },
   product: {
     title: "Light Scheduler — Santan",

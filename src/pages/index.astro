@@ -1,171 +1,450 @@
 ---
-import CapabilityList from "../components/CapabilityList.astro";
-import CtaRow from "../components/CtaRow.astro";
-import PlanFigure from "../components/PlanFigure.astro";
-import {
-  assistantSummary,
-  audienceCue,
-  homeBuying,
-  homeClose,
-  homeLede,
-  homepageHeadline,
-  intentRoutes,
-  laterModulesFollow,
-  lightSchedulerIntro,
-  seatIncludes,
-  seo,
-  trialNote,
-  whoLead,
-  whoUses,
-} from "../content/copy";
+// The coming-soon homepage. Styles stay in this file's <style> and icons carry
+// no style attribute: the content security policy allows no inline styles.
+import { comingSoon, seo } from "../content/copy";
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+interface Tile {
+  /** One entry per line on the tile. */
+  name: string[];
+  /** In the first release. */
+  first?: boolean;
+  /** Paths on a 24 x 24 grid. */
+  icon: string;
+}
+
+// Clockwise from the top of the ring. The CSS places them by position.
+const tiles: Tile[] = [
+  {
+    name: ["Light Scheduler"],
+    first: true,
+    icon: '<path d="M4 6h7M8 12h8M13 18h7" stroke-width="3.4" />',
+  },
+  {
+    name: ["Viewer"],
+    first: true,
+    icon: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" />',
+  },
+  {
+    name: ["Master", "Scheduler"],
+    icon: '<rect x="8.5" y="3" width="7" height="5" rx="1" /><rect x="2.5" y="16" width="7" height="5" rx="1" /><rect x="14.5" y="16" width="7" height="5" rx="1" /><path d="M12 8v4M6 16v-4h12v4" />',
+  },
+  {
+    name: ["Agile", "Planner"],
+    icon: '<rect x="3" y="4" width="4.5" height="16" rx="1" /><rect x="9.75" y="4" width="4.5" height="10" rx="1" /><rect x="16.5" y="4" width="4.5" height="13" rx="1" />',
+  },
+  {
+    name: ["Risk", "Management"],
+    icon: '<path d="M12 3.5 21.5 20h-19z" /><path d="M12 10v4.5M12 17.2v.1" />',
+  },
+  {
+    name: ["Change", "Management"],
+    icon: '<path d="M4 8h15l-4-4M20 16H5l4 4" />',
+  },
+  {
+    name: ["Earned", "Value"],
+    icon: '<path d="M4 3v17h17" /><path d="M7 16.5c6 0 5-10 13-10" />',
+  },
+  {
+    name: ["Project", "Finance"],
+    icon: '<circle cx="12" cy="12" r="9.5" /><path d="M15 8.5h-4.3a1.75 1.75 0 0 0 0 3.5h2.6a1.75 1.75 0 0 1 0 3.5H9M12 6.5v11" />',
+  },
+  {
+    name: ["Proposal", "Pricer"],
+    icon: '<path d="M12.5 3H20a1 1 0 0 1 1 1v7.5L11.5 21 3 12.5z" /><path d="M16.5 7.5v.1" stroke-width="3" />',
+  },
+  {
+    name: ["Portfolio"],
+    icon: '<rect x="3.5" y="3.5" width="7" height="7" rx="1" /><rect x="13.5" y="3.5" width="7" height="7" rx="1" /><rect x="3.5" y="13.5" width="7" height="7" rx="1" /><rect x="13.5" y="13.5" width="7" height="7" rx="1" />',
+  },
+];
 ---
 
-<BaseLayout title={seo.home.title} description={seo.home.description}>
-  <section class="band band-dark">
-    <div class="inner">
-      <h1>{homepageHeadline}</h1>
-      <p class="lede">{homeLede}</p>
-      <CtaRow />
-    </div>
-  </section>
+<BaseLayout title={seo.home.title} description={seo.home.description} bare>
+  <div class="soon">
+    <header class="soon-header">
+      <img
+        src="/brand/santan-ai-logo-white.svg"
+        alt="santan.ai"
+        width="347"
+        height="60"
+      />
+    </header>
 
-  <nav class="intent-tiles" aria-label="On this site">
-    <ul>
-      {
-        intentRoutes.map((route) => (
-          <li>
-            <a href={route.href}>
-              {route.label}
-              <span>{route.detail}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </nav>
-
-  <div class="band">
-    <div class="inner stack">
-      <section>
-        <h2>Who it is for</h2>
-        <p>{whoLead}</p>
-        <ul class="who-grid">
-          {
-            whoUses.map((use) => (
-              <li>
-                <h3>{use.name}</h3>
-                <p>{use.detail}</p>
-              </li>
-            ))
-          }
-        </ul>
-        <p>{audienceCue}</p>
+    <main id="main" class="soon-main">
+      <section class="hero">
+        <h1>{comingSoon.headline}</h1>
+        <div class="hero-side">
+          <p class="launch">
+            <span>{comingSoon.launch[0]}</span>{" "}<span>{comingSoon.launch[1]}</span>
+          </p>
+          <div class="actions">
+            <a class="button button-fill" href={comingSoon.news.href}>{comingSoon.news.label}</a>
+            <a class="button" href={comingSoon.sales.href}>{comingSoon.sales.label}</a>
+          </div>
+        </div>
       </section>
 
-      <section>
-        <h2>What Light Scheduler is</h2>
-        <p>{lightSchedulerIntro}</p>
-        <PlanFigure />
-        <CapabilityList namesOnly />
+      <section class="modules" aria-label="The santan.ai project modules">
+        <div class="ring">
+          <div class="band-line" aria-hidden="true"></div>
+          <div class="hub">
+            <h2>{comingSoon.platformHeading}</h2>
+            <p>{comingSoon.platform}</p>
+          </div>
+          <ul role="list">
+            {
+              tiles.map((tile) => (
+                <li class:list={["tile", { "tile-first": tile.first }]}>
+                  <svg
+                    aria-hidden="true"
+                    width="30"
+                    height="30"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    set:html={tile.icon}
+                  />
+                  <span class="tile-name">
+                    {tile.name.map((line) => (
+                      <Fragment>
+                        <span>{line}</span>{" "}
+                      </Fragment>
+                    ))}
+                    {tile.first && <span class="tile-date">{comingSoon.launchDate}</span>}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
       </section>
+    </main>
 
-      <section>
-        <h2>The Assistant</h2>
-        <p>{assistantSummary}</p>
-      </section>
-
-      <section>
-        <h2>What a seat includes</h2>
-        <p>
-          {seatIncludes}
-          <a href="/product#included">See the product page.</a>
-        </p>
-        <p>
-          {laterModulesFollow}
-          <a href="/product#later-modules-heading">They are named on the product page.</a>
-        </p>
-      </section>
-
-      <section>
-        <h2>Buying</h2>
-        <p>
-          {homeBuying}{" "}
-          {trialNote}
-        </p>
-        <p><a href="/pricing">Pricing</a></p>
-        <CtaRow quote={false} />
-        <p>{homeClose}</p>
-      </section>
-    </div>
+    <footer class="soon-footer">
+      <p>{comingSoon.copyright}</p>
+      <div class="follow">
+        <span>{comingSoon.follow}</span>
+        <a
+          href={comingSoon.linkedIn.href}
+          target="_blank"
+          rel="noopener"
+          aria-label={comingSoon.linkedIn.label}
+        >
+          <img src="/linkedin-icon.svg" alt="" width="44" height="44" />
+        </a>
+      </div>
+    </footer>
   </div>
 </BaseLayout>
 
 <style>
-  .intent-tiles ul {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    background: var(--color-dark-blue);
-    border-bottom: 1px solid var(--color-dark-blue);
+  @font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
   }
 
-  .intent-tiles a {
-    display: grid;
-    gap: 0.35rem;
-    height: 100%;
-    padding: 1.25rem var(--inset);
-    background: var(--color-white);
-    color: var(--color-dark-blue);
-    font-weight: 600;
+  .soon {
+    --navy: #0f264f;
+    --lime: #c6f432;
+    --mist: #d7deea;
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    background: var(--navy);
+    color: #fff;
+    font-family: "Plus Jakarta Sans", var(--font-sans);
+    font-size: 1rem;
+  }
+
+  .soon :focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+  }
+
+  .soon p,
+  .soon h1,
+  .soon h2 {
+    margin: 0;
+    max-width: none;
+  }
+
+  .soon-header,
+  .hero,
+  .soon-footer {
+    width: 100%;
+    max-width: 78rem;
+    margin: 0 auto;
+    padding-inline: 1.5rem;
+  }
+
+  .soon-header {
+    padding-top: 1.75rem;
+  }
+
+  .soon-header img {
+    display: block;
+    width: auto;
+    height: clamp(2.75rem, 4.2vw, 3.75rem);
+  }
+
+  .soon-main {
+    padding: 0;
+  }
+
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem 4.5rem;
+    align-items: flex-end;
+    padding-top: 2.75rem;
+  }
+
+  .hero h1 {
+    flex: 1.35 1 20rem;
+    font-size: clamp(2.625rem, 5.2vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .hero-side {
+    flex: 1 1 20rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .launch {
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.55;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+
+  .button {
+    flex: 1 1 11.875rem;
+    padding: 0.875rem 1.25rem;
+    border: 1.5px solid #fff;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    text-align: center;
     text-decoration: none;
   }
 
-  .intent-tiles a span {
-    font-weight: 400;
+  .button:hover {
+    background: #fff;
+    color: var(--navy);
   }
 
-  .intent-tiles a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
+  .button-fill {
+    border-color: var(--lime);
+    background: var(--lime);
+    color: var(--navy);
   }
 
-  .who-grid {
+  .button-fill:hover {
+    border-color: #fff;
+  }
+
+  .modules {
+    padding: 2.5rem 1.5rem;
+  }
+
+  /* Small screens: two columns, joined as a loop, the hub under it. */
+  .ring {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .ring ul {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 1px;
-    max-width: none;
-    margin: 0 0 1rem;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(5, minmax(104px, auto));
+    gap: 24px 40px;
+    margin: 0;
     padding: 0;
     list-style: none;
-    background: var(--color-dark-blue);
-    border: 1px solid var(--color-dark-blue);
   }
 
-  .who-grid li {
-    padding: 1rem 1.15rem;
-    background: var(--color-white);
+  .tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 16px;
+    background: #fff;
+    color: var(--navy);
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
   }
 
-  .who-grid h3 {
-    margin: 0;
+  .tile-first {
+    background: var(--lime);
   }
 
-  .who-grid p {
-    margin: 0.35rem 0 0;
-    max-width: none;
+  .tile svg {
+    flex: none;
   }
 
-  @media (min-width: 48rem) {
-    .intent-tiles ul {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+  .tile-name span {
+    display: block;
+  }
+
+  .tile-name .tile-date {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  /* Clockwise: down the right column, up the left. */
+  .tile:nth-child(1) { grid-area: 1 / 1; }
+  .tile:nth-child(2) { grid-area: 1 / 2; }
+  .tile:nth-child(3) { grid-area: 2 / 2; }
+  .tile:nth-child(4) { grid-area: 3 / 2; }
+  .tile:nth-child(5) { grid-area: 4 / 2; }
+  .tile:nth-child(6) { grid-area: 5 / 2; }
+  .tile:nth-child(7) { grid-area: 5 / 1; }
+  .tile:nth-child(8) { grid-area: 4 / 1; }
+  .tile:nth-child(9) { grid-area: 3 / 1; }
+  .tile:nth-child(10) { grid-area: 2 / 1; }
+
+  .band-line {
+    position: absolute;
+    top: 46px;
+    left: 22%;
+    width: 56%;
+    height: 524px;
+    border: 12px solid #3d5a92;
+    border-radius: 44px;
+  }
+
+  .hub {
+    order: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding-top: 2.25rem;
+    text-align: center;
+  }
+
+  .hub h2 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  .hub p {
+    max-width: 18.75rem;
+    color: var(--mist);
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  .soon-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 2rem;
+    color: var(--mist);
+    font-size: 0.875rem;
+  }
+
+  .follow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .follow a,
+  .follow img {
+    display: block;
+    width: 44px;
+    height: 44px;
+    border-radius: 4px;
+  }
+
+  @media (min-width: 62.5em) {
+    .launch span {
+      display: block;
+    }
+  }
+
+  /* The ring: tile centres on a circle of 330px around (410, 395). */
+  @media (min-width: 881px) {
+    .ring {
+      display: block;
+      width: 820px;
+      max-width: none;
+      height: 790px;
     }
 
-    .who-grid {
-      grid-template-columns: 1fr 1fr;
+    .ring ul {
+      display: block;
+    }
+
+    .tile {
+      position: absolute;
+      width: 148px;
+      height: 116px;
+    }
+
+    .tile:nth-child(1) { top: 7px; left: 336px; }
+    .tile:nth-child(2) { top: 70px; left: 530px; }
+    .tile:nth-child(3) { top: 235px; left: 650px; }
+    .tile:nth-child(4) { top: 439px; left: 650px; }
+    .tile:nth-child(5) { top: 604px; left: 530px; }
+    .tile:nth-child(6) { top: 667px; left: 336px; }
+    .tile:nth-child(7) { top: 604px; left: 142px; }
+    .tile:nth-child(8) { top: 439px; left: 22px; }
+    .tile:nth-child(9) { top: 235px; left: 22px; }
+    .tile:nth-child(10) { top: 70px; left: 142px; }
+
+    .band-line {
+      top: 59px;
+      left: 74px;
+      width: 672px;
+      height: 672px;
+      border-radius: 50%;
+    }
+
+    .hub {
+      position: absolute;
+      top: 319px;
+      left: 220px;
+      width: 380px;
+      height: 152px;
+      justify-content: center;
+      padding: 0;
     }
   }
 </style>

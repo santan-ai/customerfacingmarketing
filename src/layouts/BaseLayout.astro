@@ -8,9 +8,11 @@ interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  /** The coming-soon homepage brings its own logo and footer, and no nav. */
+  bare?: boolean;
 }
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, bare = false } = Astro.props;
 const site = Astro.site ?? new URL("https://santan.ai");
 const path =
   Astro.url.pathname === "/" ? "/" : Astro.url.pathname.replace(/\/$/, "");
@@ -37,10 +39,16 @@ const image = new URL("/brand/santan-ai-logo-navy.png", site);
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <Header />
-    <main id="main">
-      <slot />
-    </main>
-    <Footer />
+    {!bare && <Header />}
+    {
+      bare ? (
+        <slot />
+      ) : (
+        <main id="main">
+          <slot />
+        </main>
+      )
+    }
+    {!bare && <Footer />}
   </body>
 </html>
